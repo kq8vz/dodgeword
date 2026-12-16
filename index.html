@@ -58,7 +58,7 @@ button{font-family:var(--sans)}
     <button class="pill dark" id="goDaily">Play Daily</button>
     <button class="pill red" id="goMindle">Play Unlimited Mindle</button>
   </div>
-  <div class="homelinks"><button class="linkbtn" id="goLb">Leaderboard</button><span>·</span><button class="linkbtn" id="goEmail">Get updates</button></div>
+  <div class="homelinks"><button class="linkbtn" id="goLb">Leaderboard</button><span>·</span><button class="linkbtn" id="goArch">Archive</button><span>·</span><button class="linkbtn" id="goEmail">Get updates</button></div>
   <div class="homemeta"><b id="homeDate"></b><span id="homeNo"></span></div>
 </section>
 
@@ -119,11 +119,13 @@ header h2{font-family:var(--serif);font-weight:900;font-size:28px;margin:0;text-
     <h2>Dodgeword</h2>
     <button class="iconbtn" data-help="helpDodge" aria-label="How to play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4"/><circle cx="12" cy="17.4" r=".6" fill="currentColor"/></svg></button>
   </header>
+  <div class="seg lvseg" id="lvTabs"></div>
   <div class="status">
     <div class="hearts" id="hearts"></div>
     <div class="poss"><b id="possN">0</b><span id="possL">possible<br>words</span></div>
   </div>
   <div class="sub" id="dSub"></div>
+  <div class="dinfo" id="dInfo"></div>
   <div class="board" id="dBoard"></div>
   <div class="kb" id="dKb"></div>
 </section>
@@ -152,6 +154,15 @@ header h2{font-family:var(--serif);font-weight:900;font-size:28px;margin:0;text-
 .target .tile{width:40px;height:40px;font-size:21px}
 .mtip{font-size:13px;color:var(--muted);text-align:center;font-weight:600;padding:6px 16px 0}
 </style>
+<section class="view" id="archive">
+  <header>
+    <button class="iconbtn" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2>Archive</h2>
+    <span></span>
+  </header>
+  <div class="abody" id="archBody"></div>
+</section>
+
 <section class="view" id="mindle">
   <header>
     <button class="iconbtn" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -209,6 +220,63 @@ header h2{font-family:var(--serif);font-weight:900;font-size:28px;margin:0;text-
 .crack input:focus{border-color:var(--filled)}
 .sharebox{white-space:pre-wrap;font-size:14px;text-align:center;color:var(--muted);margin-top:14px;line-height:1.6}
 .muted{color:var(--muted);font-size:14px}
+.tile.spot{background:#c9b458;border-color:#c9b458;color:#fff}
+#dBoard .row .tile{width:var(--sz,52px);height:var(--sz,52px);font-size:calc(var(--sz,52px) * .54)}
+#dBoard{gap:5px}
+.pill small{font-size:12px;font-weight:600;opacity:.7;margin-left:6px}
+.seg{display:flex;background:var(--soft);border-radius:10px;padding:3px;gap:3px;margin:12px 0 4px}
+.lvseg{margin:10px 16px 0;flex:none}
+.seg button{flex:1;border:none;background:none;height:34px;border-radius:8px;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--line);box-sizing:border-box;flex:none}
+.dot.won{background:var(--safe);border-color:var(--safe)}
+.dot.lost{background:var(--mine);border-color:var(--mine)}
+.dot.prog{background:#c9b458;border-color:#c9b458}
+.hearts.many{gap:2px}.hearts.many .heart{width:22px;height:22px}
+.sub .arch{background:var(--ink);color:#fff;font-size:11px;padding:2px 7px;border-radius:99px;margin-left:4px;vertical-align:1px}
+.dinfo{font-size:12px;color:var(--muted);text-align:center;flex:none}
+.banbtns{display:flex;gap:8px}.banbtns .btn{flex:1}
+.lvpill{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;color:#fff;margin-bottom:6px}
+.lvpill.easy{background:var(--safe)}.lvpill.medium{background:#c9b458}.lvpill.hard{background:var(--mine)}
+.lvtable{display:flex;flex-direction:column;gap:8px;margin:4px 0 14px;font-size:13px;color:var(--muted)}
+.lvtable .lvpill{margin:0 8px 0 0;min-width:62px;text-align:center}
+.abody{flex:1;overflow-y:auto;padding:16px}
+.astats{display:flex;gap:10px}
+.astats div{flex:1;background:var(--soft);border-radius:12px;padding:12px 6px;text-align:center}
+.astats b{display:block;font-size:24px;font-weight:800}
+.astats span{font-size:12px;color:var(--muted);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:12px;color:var(--muted);font-weight:600;margin:14px 0 4px}
+.legend span{display:flex;align-items:center;gap:5px}
+.month{border:1px solid var(--line);border-radius:16px;padding:14px 12px 12px;margin-top:14px}
+.mtitle{font-family:var(--serif);font-weight:900;font-size:22px;margin:0 4px 10px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wd{text-align:center;font-size:11px;font-weight:800;color:var(--muted);padding-bottom:2px}
+.day{aspect-ratio:1;border:none;border-radius:10px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0;color:var(--ink)}
+.day span{font-weight:800;font-size:15px;line-height:1}
+.day em{display:flex;gap:2px}.day em .dot{width:6px;height:6px;border-width:1px}
+.day.off{background:none;color:var(--line);cursor:default}
+.day.today{box-shadow:inset 0 0 0 2px var(--ink)}
+button.day:hover{filter:brightness(.96)}
+.lvcard{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.lvtop{display:flex;align-items:center;gap:8px}
+.lvtop .lvpill{margin:0}
+.lvres{flex:1;font-size:13px;font-weight:700;color:var(--muted)}
+.btn.small{width:auto;height:34px;padding:0 16px;font-size:14px;margin:0}
+.lvmid{display:flex;gap:12px;margin-top:10px;align-items:flex-start}
+.mini{display:flex;flex-direction:column;gap:2px;flex:none}
+.mini div{display:flex;gap:2px}
+.mini i{width:10px;height:10px;border-radius:2px;display:block}
+.mini i.s{background:var(--safe)}.mini i.m{background:var(--mine)}.mini i.g{background:#c9b458}
+.mini.empty{font-size:12px;color:var(--muted);width:58px;line-height:1.3}
+.top3{flex:1;min-width:0}
+.t3h{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.t3b{font-size:13px;color:var(--muted)}
+.t3r{display:flex;align-items:center;gap:6px;padding:2px 0;color:var(--ink)}
+.t3r .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.rk{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:800;color:var(--muted)}
+.rk.gold{background:#f3d36b;color:#5c4400}.rk.silver{background:#d9dce1;color:#3d4148}.rk.bronze{background:#e7b48a;color:#5a2f0c}
+.lvcard .full{display:block;margin:10px 0 0;font-size:13px}
+.lbempty{text-align:center;color:var(--muted);font-size:14px;padding:24px 0}
 .overban{margin:14px auto 0;max-width:290px;width:100%;text-align:center;border:1.5px solid var(--mine);background:#fdf0ef;border-radius:12px;padding:14px 16px 4px;animation:rise .3s ease}
 .overban.won{border-color:#c9b458;background:#faf6e4}
 .overban b{display:block;font-size:18px;font-weight:800}
@@ -225,7 +293,7 @@ header h2{font-family:var(--serif);font-weight:900;font-size:28px;margin:0;text-
 .lb{display:flex;flex-direction:column;margin:8px 0 4px}
 .lbrow{display:grid;grid-template-columns:28px minmax(0,1fr) auto 46px;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}
 .lbrow.me{background:#f1f8f0}
-.lbrow .rk{font-weight:800;color:var(--muted);text-align:center}
+.lbrow .rk{margin:0 auto}
 .lbrow .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lbrow .sc{font-weight:800}
 .lbrow .hs{color:var(--heart);font-size:13px;letter-spacing:1px;text-align:right}
@@ -242,18 +310,23 @@ header h2{font-family:var(--serif);font-weight:900;font-size:28px;margin:0;text-
 <div class="overlay" id="helpDodge"><div class="modal">
   <button class="x" data-close aria-label="Close"></button>
   <h2>How To Play</h2>
-  <h3>Crack the secret word in 6 guesses.</h3>
+  <h3>Crack the secret word. Three levels a day, each with its own word.</h3>
   <ul>
     <li>Every letter of the secret word is a <b>mine</b>.</li>
     <li>Type a real 5-letter word. Letters <b>not</b> in the secret word turn green, so you can rule them out.</li>
     <li>Letters that <b>are</b> in it turn red. Hitting a <b>new</b> mine costs a heart. Mines you already found are free to use again.</li>
     <li>Guess the secret word before you run out of guesses or hearts.</li>
   </ul>
+  <div class="lvtable">
+    <div><span class="lvpill easy">Easy</span>6 hearts · 8 guesses · gold tiles show mines in the right spot</div>
+    <div><span class="lvpill medium">Medium</span>4 hearts · 7 guesses · gold tiles too</div>
+    <div><span class="lvpill hard">Hard</span>3 hearts · 6 guesses · no spot hints</div>
+  </div>
   <p style="margin:0"><b>Example</b></p>
   <div class="ex"><div class="tile safe">J</div><div class="tile safe">U</div><div class="tile mine">M</div><div class="tile safe">P</div><div class="tile safe">Y</div></div>
   <p class="muted" style="margin-top:4px"><b style="color:var(--ink)">M</b> is in the secret word, and you lose a heart. J, U, P and Y are not, so cross them off.</p>
   <hr>
-  <p style="margin:0">The trick: safe words are free but only rule letters out. Risky words find mines but cost hearts. Watch the <b>possible words</b> counter shrink, then go for it. New puzzle every day.</p>
+  <p style="margin:0">Safe words are free but only rule letters out. Risky words find mines but cost hearts. Watch the <b>possible words</b> counter shrink, then go for it. Missed a day? Play it in the <b>Archive</b>.</p>
   <button class="btn" data-close style="margin-top:18px">Play</button>
   <label class="nohelp"><input type="checkbox" data-nohelp="dodge"> Don't show instructions again</label>
 </div></div>
@@ -290,6 +363,7 @@ const WORDS = "aahed,aalii,aargh,aarti,abaca,abaci,aback,abacs,abaft,abaka,abamp
 const VALID = new Set(WORDS);
 const LADDER = new Set("aback,abaft,abase,abash,abate,abbey,abbot,abeam,abets,abhor,abide,abler,abode,abort,about,above,abuse,abuts,abuzz,abyss,ached,aches,achoo,acids,acing,acmes,acorn,acres,acrid,acted,actor,acute,adage,adapt,added,adder,addle,adept,adieu,adman,admen,admit,adobe,adopt,adore,adorn,adult,adzes,aegis,aerie,affix,afire,afoot,afoul,after,again,agape,agate,agave,agent,agile,aglow,agony,agree,ahead,aided,aides,ailed,aimed,aired,aisle,alarm,album,alder,alert,algae,alias,alibi,alien,align,alike,alive,allay,alley,allot,allow,alloy,aloes,aloft,aloha,alone,along,aloof,aloud,alpha,altar,alter,altos,alums,amass,amaze,amber,amble,amend,amigo,amino,amiss,amity,amour,ample,amply,amuse,angel,anger,angle,angry,angst,anime,anion,anise,ankhs,ankle,annex,annoy,annul,anode,anons,anted,antes,antic,antis,anvil,aorta,apace,apart,aphid,aping,apple,apply,apron,apses,apter,aptly,aquas,arced,areas,arena,argon,argot,argue,arias,arise,armed,aroma,arose,array,arrow,arson,artsy,ascot,ashed,ashen,ashes,aside,asked,askew,aspen,aspic,assay,asses,asset,aster,astir,atlas,atoll,atoms,atone,atria,attar,attic,audio,audit,auger,aught,augur,aunts,aural,auras,autos,avail,avast,avers,avert,avian,avoid,avows,await,awake,award,aware,awash,awful,awing,awoke,axial,axing,axiom,axles,axons,azure,baaed,babel,babes,backs,bacon,badge,badly,bagel,baggy,bails,baits,baize,baked,baker,bakes,balds,baled,bales,balky,balls,balms,balmy,balsa,banal,bands,bandy,banes,bangs,banjo,banks,banns,barbs,bards,bared,barer,bares,barfs,barge,barks,barns,baron,basal,based,baser,bases,basic,basil,basin,basis,basks,basso,baste,batch,bated,bates,bathe,baths,batik,baton,batty,bawdy,bawls,bayed,bayou,beach,beads,beady,beaks,beams,beans,beard,bears,beast,beats,beaus,bebop,becks,beech,beefs,beefy,beeps,beers,beets,befit,befog,began,begat,beget,begin,begot,begun,beige,being,belay,belch,belie,belle,bells,belly,below,belts,bench,bends,bents,beret,bergs,berms,berry,berth,beryl,beset,besom,besot,bests,betas,bevel,bible,bicep,biddy,bides,bidet,biers,bight,bigot,biked,biker,bikes,bilge,bilks,bills,billy,bimbo,binds,binge,bingo,biped,birch,birds,birth,bison,bitch,bites,blabs,black,blade,blame,bland,blank,blare,blast,blaze,bleak,bleat,bleed,bleep,blend,bless,blimp,blind,bling,blink,blips,bliss,blitz,bloat,blobs,block,blocs,blogs,blond,blood,bloom,blots,blown,blows,blued,bluer,blues,bluff,blunt,blurb,blurs,blurt,blush,board,boars,boast,boats,bobby,boded,bodes,bogey,boggy,bogie,bogus,boils,bolas,boles,bolls,bolts,bombs,bonds,boned,boner,bones,bongo,bongs,bonny,bonus,boobs,booby,booed,books,booms,boons,boors,boost,booth,boots,booty,booze,boozy,borax,bored,borer,bores,borne,boron,bosom,bossy,botch,bough,bound,bouts,bowed,bowel,bower,bowls,boxed,boxer,boxes,bozos,brace,bract,brads,brags,braid,brain,brake,brand,brash,brass,brats,brave,bravo,brawl,brawn,brays,bread,break,breed,brews,bribe,brick,bride,brief,brigs,brims,brine,bring,brink,briny,brisk,broad,broil,broke,brood,brook,broom,broth,brown,brows,bruin,brunt,brush,brute,bucks,buddy,budge,buffs,buggy,bugle,build,built,bulbs,bulge,bulgy,bulks,bulky,bulls,bully,bumps,bumpy,bunch,bungs,bunks,bunny,bunts,buoys,burgs,burly,burns,burnt,burps,burro,burrs,burst,busby,buses,bushy,busts,butch,butte,butts,buxom,buyer,bylaw,bytes,byway,cabal,cabby,cabin,cable,cacao,cache,cacti,cadet,cadge,cadre,caged,cages,cagey,cairn,caked,cakes,calls,calms,calve,calyx,camel,cameo,camps,campy,canal,candy,caned,canes,canny,canoe,canon,canto,cants,caped,caper,capes,capon,carat,carbs,cards,cared,cares,caret,cargo,carol,carom,carpi,carps,carry,carts,carve,cased,cases,casks,caste,casts,catch,cater,catty,caulk,cause,caved,caves,cavil,cawed,cease,cedar,ceded,cedes,cello,cells,cents,chafe,chaff,chain,chair,chalk,champ,chant,chaos,chaps,charm,chars,chart,chary,chase,chasm,chats,cheap,cheat,check,cheek,cheep,cheer,chefs,chess,chest,chews,chewy,chick,chide,chief,child,chill,chime,chimp,china,chink,chino,chins,chips,chirp,chits,chive,chock,choir,choke,chomp,chops,chord,chore,chose,chows,chuck,chugs,chump,chums,chunk,churl,churn,chute,cider,cigar,cilia,cinch,circa,cited,cites,civet,civic,civil,clack,claim,clamp,clams,clang,clank,clans,claps,clash,clasp,class,claws,clean,clear,cleat,clefs,cleft,clerk,clews,click,cliff,climb,clime,cling,clink,clips,clits,cloak,clock,clods,clogs,clomp,clone,clops,close,cloth,clots,cloud,clout,clove,clown,cloys,clubs,cluck,clued,clues,clump,clung,clunk,coach,coals,coast,coats,cobra,cocci,cocks,cocky,cocoa,codas,coded,codes,codex,coeds,coifs,coils,coins,coked,cokes,colas,colds,colic,colon,colts,comas,combo,combs,comer,comes,comet,comfy,comic,comma,conch,condo,cones,conga,conic,conks,cooed,cooks,cools,coons,coops,coots,coped,copes,copra,copse,coral,cords,cored,cores,corks,corms,corns,corny,corps,costs,cotes,couch,cough,could,count,coupe,coups,court,coven,cover,coves,covet,covey,cowed,cower,cowls,coyer,coyly,cozen,crabs,crack,craft,crags,cramp,crams,crane,crank,crape,craps,crash,crass,crate,crave,crawl,craws,craze,crazy,creak,cream,credo,creed,creek,creel,creep,crepe,crept,cress,crest,crews,cribs,crick,cried,crier,cries,crime,crimp,crisp,croak,crock,crone,crony,crook,croon,crops,cross,croup,crowd,crown,crows,crude,cruel,cruet,crumb,crush,crust,crypt,cubed,cubes,cubic,cubit,cuffs,cuing,culls,cults,cumin,cunts,cupid,curbs,curds,cured,curer,cures,curie,curio,curls,curly,curry,curse,curve,curvy,cushy,cusps,cuter,cutup,cycle,cynic,cysts,dacha,daddy,daffy,daily,dairy,daisy,dales,dally,dames,damns,damps,dance,dandy,dared,dares,darns,darts,dated,dates,datum,daubs,daunt,davit,dawns,dazed,dazes,deals,dealt,deans,dears,death,debar,debit,debts,debug,debut,decaf,decal,decay,decks,decor,decoy,decry,deeds,deems,deeps,defer,deice,deify,deign,deism,deity,delay,delis,dells,delta,delve,demon,demos,demur,denim,dense,dents,depot,depth,derby,desks,deter,detox,deuce,devil,dhoti,dials,diary,diced,dices,dicey,dicks,dicta,diets,digit,diked,dills,dilly,dimer,dimes,dimly,dined,diner,dines,dingo,dings,dingy,dinky,diode,direr,dirge,dirks,dirty,disco,discs,disks,ditch,ditto,ditty,divan,divas,dived,diver,dives,divot,divvy,dizzy,docks,dodge,dodos,doers,doffs,doggy,dogie,dogma,doily,doing,doled,doles,dolls,dolly,dolts,domed,domes,donor,dooms,doors,doped,dopes,dopey,dorks,dorky,dorms,dosed,doses,doted,dotes,dotty,doubt,dough,douse,doves,dowdy,dowel,downs,downy,dowry,dowse,doyen,dozed,dozen,dozes,drabs,draft,drags,drain,drake,drama,drams,drank,drape,drawl,drawn,draws,drays,dread,dream,dregs,dress,dried,drier,dries,drift,drill,drink,drips,drive,droll,drone,drool,droop,drops,dross,drove,drown,drubs,drugs,druid,drums,drunk,dryad,dryer,ducal,ducat,duchy,ducks,ducts,duded,dudes,duels,duets,dukes,dulls,dully,dummy,dumps,dumpy,dunce,dunes,dungs,dunks,dunno,duped,dupes,dusky,dusts,dusty,duvet,dwarf,dweeb,dwell,dwelt,dyers,dying,dykes,eager,eagle,earls,early,earns,earth,eased,easel,eases,eaten,eater,eaves,ebbed,ebony,edged,edger,edges,edict,edify,edits,eerie,egged,egret,eider,eight,eject,eking,elate,elbow,elder,elect,elegy,elfin,elide,elite,elope,elude,elves,email,embed,ember,emcee,emend,emery,emirs,emits,emoji,emote,empty,enact,ended,endow,endue,enema,enemy,enjoy,ennui,ensue,enter,entry,envoy,epics,epoch,epoxy,equal,equip,erase,erect,erode,erred,error,erupt,essay,ester,ether,ethic,ethos,euros,evade,evens,event,every,evict,evils,evoke,ewers,exact,exalt,exams,excel,execs,exert,exile,exist,exits,expel,expos,extol,extra,exude,exult,fable,faced,faces,facet,facts,faded,fades,fails,faint,fairs,fairy,faith,faked,faker,fakes,fakir,falls,false,famed,fancy,fangs,fanny,farce,fared,fares,farms,farts,fasts,fatal,fated,fates,fatty,fault,fauna,fauns,fawns,faxed,faxes,fazed,fazes,fears,feast,feats,feeds,feels,feign,feint,fells,felon,felts,femur,fence,fends,feral,ferns,ferry,fests,fetal,fetch,feted,fetid,fetus,feuds,fever,fewer,fiats,fiche,fiefs,field,fiend,fiery,fifes,fifth,fifty,fight,filch,filed,files,filet,fills,filly,films,filmy,filth,final,finch,finds,fined,finer,fines,finis,finks,finny,fired,fires,firms,first,firth,fishy,fists,fitly,fiver,fives,fixed,fixer,fixes,fizzy,fjord,flack,flags,flail,flair,flake,flaky,flame,flank,flaps,flare,flash,flask,flats,flaws,flays,fleas,fleck,flees,fleet,flesh,flick,flied,flies,fling,flint,flips,flirt,flits,float,flock,floes,flogs,flood,floor,flops,flora,floss,flour,flout,flown,flows,flubs,flues,fluff,fluid,fluke,fluky,flume,flung,flunk,flush,flute,flyby,foals,foams,foamy,focal,focus,foggy,foils,foist,folds,folio,folks,folly,fonts,foods,fools,foots,foray,force,fords,fores,forge,forgo,forks,forms,forte,forth,forts,forty,forum,fouls,found,fount,fours,fowls,foxed,foxes,foyer,frack,frail,frame,franc,frank,frats,fraud,frays,freak,freed,freer,frees,fresh,frets,friar,fried,fries,frill,frisk,frizz,frock,frogs,frond,front,frost,froth,frown,froze,fruit,frump,fryer,fucks,fudge,fuels,fugue,fulls,fully,fumed,fumes,funds,fungi,funks,funky,funny,furls,furry,furze,fused,fuses,fussy,fusty,futon,fuzzy,gabby,gable,gaffe,gaffs,gaily,gains,gaits,galas,gales,galls,gamed,gamer,games,gamin,gamma,gamut,gangs,gaped,gapes,garbs,gases,gasps,gassy,gated,gates,gaudy,gauge,gaunt,gauze,gauzy,gavel,gawks,gawky,gayer,gazed,gazer,gazes,gears,gecko,geeks,geeky,geese,gelds,gelid,genes,genie,genii,genre,gents,genus,geode,germs,getup,ghost,ghoul,giant,giddy,gifts,gilds,gills,gilts,gimme,gimpy,girds,girls,girth,girts,given,gives,gizmo,glade,glads,gland,glare,glass,glaze,gleam,glean,glens,glide,glint,glitz,gloat,globe,globs,gloom,glory,gloss,glove,glows,glued,glues,gluey,gluts,glyph,gnarl,gnash,gnats,gnaws,gnome,goads,goals,goats,godly,gofer,going,golds,golfs,golly,gonad,goner,gongs,gonna,goods,goody,gooey,goofs,goofy,gooks,goons,goose,gored,gores,gorge,gorse,gotta,gouge,gourd,gouty,gowns,grabs,grace,grade,grads,graft,grail,grain,grams,grand,grant,grape,graph,grasp,grass,grate,grave,gravy,graze,great,grebe,greed,green,greet,grids,grief,grill,grime,grimy,grind,grins,gripe,grips,grist,grits,groan,groin,groom,grope,gross,group,grout,grove,growl,grown,grows,grubs,gruel,gruff,grunt,guano,guard,guava,guess,guest,guide,guild,guile,guilt,guise,gulag,gulch,gulfs,gulls,gully,gulps,gumbo,gummy,gunny,guppy,gurus,gushy,gusto,gusts,gusty,gutsy,guyed,gypsy,gyros,habit,hacks,hafts,haiku,hails,hairs,hairy,hakes,haled,haler,hales,halls,halon,halos,halts,halve,hands,handy,hangs,hanks,happy,hardy,hared,harem,hares,harks,harms,harps,harpy,harry,harsh,harts,hasps,haste,hasty,hatch,hated,hater,hates,hauls,haunt,haven,haves,havoc,hawed,hawks,hayed,hazed,hazel,hazes,heads,heady,heals,heaps,heard,hears,heart,heath,heats,heave,heavy,hedge,heeds,heels,hefts,hefty,heirs,heist,helix,hello,helms,helot,helps,hence,henna,herbs,herds,heron,hertz,hewed,hewer,hexed,hexes,hicks,hided,hides,highs,hiked,hiker,hikes,hills,hilly,hilts,hinds,hinge,hints,hippo,hippy,hired,hires,hitch,hived,hives,hoard,hoary,hobby,hobos,hocks,hogan,hoist,hokey,hokum,holds,holed,holes,holly,homed,homer,homes,homey,honed,hones,honey,honks,hooch,hoods,hooey,hoofs,hooks,hooky,hoops,hoots,hoped,hopes,horde,horns,horny,horse,hosed,hoses,hosts,hotel,hotly,hound,hours,house,hovel,hover,howdy,howls,hubby,huffs,huffy,huger,hulas,hulks,hulls,human,humid,humps,humus,hunch,hunks,hunts,hurls,hurry,hurts,husks,husky,hussy,hutch,hydra,hyena,hying,hymen,hymns,hyped,hyper,hypes,hypos,iambs,icier,icily,icing,icons,ideal,ideas,idiom,idiot,idled,idler,idles,idols,idyll,igloo,image,imams,imbue,impel,imply,inane,inapt,inbox,incur,index,inept,inert,infer,infix,ingot,inked,inlay,inlet,inner,input,inset,inter,inure,iotas,irate,irked,irons,irony,isles,islet,issue,itchy,items,ivies,ivory,jabot,jacks,jaded,jades,jails,jambs,japan,japed,japes,jaunt,jawed,jazzy,jeans,jeeps,jeers,jells,jelly,jerks,jerky,jests,jetty,jewel,jibed,jibes,jiffy,jihad,jilts,jimmy,jinni,jived,jives,jocks,johns,joins,joint,joist,joked,joker,jokes,jolly,jolts,joule,joust,jowls,joyed,judge,juice,juicy,julep,jumbo,jumps,jumpy,junco,junks,junta,juror,kapok,kaput,karat,karma,kayak,kazoo,kebab,keels,keens,keeps,ketch,keyed,khaki,khans,kicks,kicky,kiddo,kills,kilns,kilos,kilts,kinda,kinds,kings,kinks,kinky,kiosk,kited,kites,kitty,kiwis,klutz,knack,knave,knead,kneed,kneel,knees,knell,knelt,knife,knits,knobs,knock,knoll,knots,known,knows,koala,kooks,kooky,krone,kudos,kudzu,label,labia,laced,laces,lacks,laded,laden,lades,ladle,lager,lairs,laity,lakes,lamas,lambs,lamed,lamer,lames,lamps,lance,lands,lanes,lanky,lapel,lapse,larch,lards,large,largo,larks,larva,laser,lasso,lasts,latch,later,latex,lathe,laths,latte,lauds,laugh,lawns,laxer,laxly,layer,lazed,lazes,leach,leads,leafs,leafy,leaks,leaky,leans,leaps,learn,lease,leash,least,leave,ledge,leech,leeks,leers,leery,lefts,lefty,legal,leggy,legit,lemma,lemme,lemon,lemur,lends,leper,letup,levee,level,lever,liars,libel,licit,licks,liege,liens,lifer,lifts,light,liked,liken,liker,likes,lilac,lilts,limbo,limbs,limed,limes,limit,limns,limos,limps,lined,linen,liner,lines,lingo,links,lions,lipid,lisle,lisps,lists,lithe,lived,liven,liver,lives,livid,llama,llano,loads,loafs,loamy,loans,loath,lobby,lobed,lobes,local,locks,locus,lodes,lodge,lofts,lofty,loges,logic,login,logon,logos,loins,lolls,loner,longs,looks,looms,loons,loony,loops,loopy,loose,loots,loped,lopes,lords,lorry,loser,loses,lotto,lotus,louse,lousy,louts,loved,lover,loves,lowed,lower,lowly,loyal,luaus,lubed,lubes,lucid,lucks,lucky,lucre,lulls,lumps,lumpy,lunar,lunch,lunge,lungs,lupus,lurch,lured,lures,lurid,lurks,lusts,lusty,lutes,lying,lymph,lynch,lyres,lyric,macaw,maced,maces,macho,macro,madam,madly,magic,magma,maids,mails,maims,mains,maize,major,maker,makes,males,malls,malts,mamas,mambo,mamma,manes,manga,mange,mango,mangy,mania,manic,manly,manna,manor,manse,maple,march,mares,maria,marks,marry,marsh,marts,masks,mason,masts,match,mated,mates,matte,matzo,mauls,mauve,maven,maxed,maxes,maxim,maybe,mayor,mazes,meals,mealy,means,meant,meats,meaty,mecca,medal,media,medic,meets,melds,melon,melts,memes,memos,mends,menus,mercy,meres,merge,merit,merry,mesas,messy,metal,meted,meter,metes,metro,mewed,mewls,middy,midge,midst,miens,miffs,might,miked,mikes,milch,miler,miles,milfs,milks,milky,mills,mimed,mimes,mimic,mince,minds,mined,miner,mines,minim,minis,minks,minor,mints,minty,minus,mired,mires,mirth,misdo,miser,mists,misty,mites,mitts,mixed,mixer,mixes,moans,moats,mocha,mocks,modal,model,modem,modes,mogul,moire,moist,molar,moles,molls,mommy,money,monks,month,mooch,moods,moody,mooed,moons,moors,moose,moots,moped,mopes,moral,moray,mores,morns,moron,mosey,mossy,motel,motes,moths,motif,motor,motto,mound,mount,mourn,mouse,mousy,mouth,moved,mover,moves,movie,mowed,mower,mucks,mucky,mucus,muddy,muffs,mufti,muggy,mulch,mules,mulls,multi,mummy,mumps,munch,mural,murks,murky,mused,muses,mushy,music,musky,mussy,musts,musty,muted,muter,mutes,mutts,myrrh,myths,nabob,nacho,nacre,nadir,naiad,nails,naive,naked,named,names,nanny,napes,nappy,narcs,nasal,nasty,natal,natty,naval,navel,naves,nears,neath,necks,needs,needy,neigh,nerds,nerdy,nerve,nervy,nests,never,newel,newer,newly,newsy,newts,nexus,nicer,niche,nicks,niece,nifty,nigga,night,nimbi,nines,ninja,ninny,ninth,nippy,nixed,nixes,noble,nobly,nodal,noddy,nodes,noels,noise,noisy,nomad,nonce,nooks,noose,norms,north,nosed,noses,notch,noted,notes,nouns,novae,novas,novel,noway,nuder,nudes,nudge,nuked,nukes,nulls,numbs,nurse,nutty,nylon,nymph,oaken,oakum,oared,oases,oasis,oaten,oaths,obese,obeys,obits,oboes,occur,ocean,octal,octet,odder,oddly,odium,offal,offed,offer,often,ogled,ogles,ogres,oiled,oinks,okras,olden,older,oldie,olive,omega,omens,omits,onion,onset,oozed,oozes,opals,opens,opera,opine,opium,opted,optic,orals,orate,orbit,order,organ,osier,other,otter,ought,ounce,ousts,outdo,outed,outer,outgo,ovals,ovary,ovens,overs,overt,ovoid,ovule,owing,owlet,owned,owner,oxbow,oxide,ozone,paced,paces,packs,pacts,paddy,padre,paean,pagan,paged,pager,pages,pails,pains,paint,pairs,paled,paler,pales,palls,palms,palmy,palsy,panda,panel,panes,pangs,panic,pansy,pants,papal,papas,paper,parch,pared,pares,parka,parks,parry,parse,parts,party,pasha,pasta,paste,pasts,pasty,patch,pates,paths,patio,patsy,patty,pause,paved,paves,pawed,pawls,pawns,payed,payee,payer,peace,peach,peaks,peals,pearl,pears,pecan,pecks,pedal,peeks,peels,peeps,peers,peeve,pekoe,pelts,penal,pence,pends,penis,penny,peons,peony,peppy,perch,peril,perks,perky,perms,pesky,pesos,pests,petal,peter,petty,pewee,phase,phial,phish,phlox,phone,photo,phyla,piano,picks,picky,piece,piers,piety,piggy,piing,piked,piker,pikes,pilaf,piled,piles,pills,pilot,pimps,pinch,pined,pines,pings,pinks,pinto,pints,pinup,pious,piped,piper,pipes,pipit,pique,pitch,pithy,piton,pivot,pixel,pixie,pizza,place,plaid,plain,plait,plane,plank,plans,plant,plate,plays,plaza,plead,pleas,pleat,plied,plies,plods,plops,plots,ploys,pluck,plugs,plumb,plume,plump,plums,plunk,plush,poach,pocks,poems,poesy,poets,point,poise,poked,poker,pokes,pokey,polar,poled,poles,polio,polka,polls,polyp,ponds,pones,pooch,poohs,pools,poops,popes,poppa,poppy,porch,pored,pores,porno,ports,posed,poser,poses,posit,posse,posts,potty,pouch,pound,pours,pouts,power,poxes,prank,prate,prawn,prays,preen,preps,press,preys,price,prick,pride,pried,pries,prigs,prime,primp,print,prior,prism,privy,prize,probe,prods,profs,promo,proms,prone,prong,proof,props,prose,prosy,proud,prove,prowl,prows,proxy,prude,prune,psalm,pshaw,psych,pubic,pucks,pudgy,puffs,puffy,puked,pukes,pulls,pulps,pulpy,pulse,pumas,pumps,punch,punks,punts,pupae,pupal,pupil,puppy,puree,purer,purge,purls,purrs,purse,pushy,pussy,putts,putty,pwned,pygmy,pylon,pyres,pyxes,quack,quads,quaff,quail,quake,qualm,quark,quart,quash,quasi,quays,queen,queer,quell,query,quest,queue,quick,quids,quiet,quill,quilt,quips,quire,quirk,quite,quits,quoit,quota,quote,quoth,rabbi,rabid,raced,racer,races,racks,radar,radii,radio,radon,rafts,ragas,raged,rages,raids,rails,rains,rainy,raise,rajah,raked,rakes,rally,ramps,ranch,randy,range,rangy,ranks,rants,raped,rapes,rapid,rared,rarer,rares,rasps,raspy,rated,rates,ratio,ratty,raved,ravel,raven,raves,rawer,rayon,razed,razes,razor,reach,react,reads,ready,realm,reals,reams,reaps,rearm,rears,rebel,rebus,rebut,recap,recur,redid,reeds,reedy,reefs,reeks,reels,reeve,refer,refit,regal,rehab,reign,reins,relax,relay,relic,remit,renal,rends,renew,rents,reorg,repay,repel,reply,reran,rerun,reset,resin,rests,retch,retry,reuse,revel,revue,rheas,rheum,rhino,rhyme,riced,rices,ricks,rider,rides,ridge,rifer,riffs,rifle,rifts,right,rigid,riled,riles,rills,rimed,rimes,rinds,rings,rinks,rinse,riots,ripen,riper,risen,riser,rises,risks,risky,rites,ritzy,rival,riven,river,rivet,roach,roads,roams,roans,roars,roast,robed,robes,robin,robot,rocks,rocky,rodeo,roger,rogue,roils,roles,rolls,roman,romps,roods,roofs,rooks,rooms,roomy,roost,roots,roped,ropes,roses,rosin,rotor,rouge,rough,round,rouse,route,routs,roved,rover,roves,rowdy,rowed,rowel,rower,royal,rubes,ruddy,ruder,ruffs,rugby,ruing,ruins,ruled,ruler,rules,rumba,rummy,rumps,runes,rungs,runny,runts,rupee,rural,ruses,rusks,rusts,rusty,sable,sacks,sades,sadly,safer,safes,sagas,sager,sages,sahib,sails,saint,saith,salad,sales,sally,salon,salsa,salts,salty,salve,salvo,samba,sames,sands,sandy,saner,sangs,sappy,saris,sassy,satay,sated,sates,satin,satyr,sauce,saucy,sauna,saved,saver,saves,savvy,sawed,saxes,scabs,scads,scald,scale,scalp,scaly,scamp,scams,scans,scant,scare,scarf,scars,scary,scats,scene,scent,schwa,scion,scoff,scold,scone,scoop,scoot,scope,score,scorn,scour,scout,scowl,scows,scram,scrap,screw,scrip,scrod,scrub,scuba,scuds,scuff,scull,scums,scurf,seals,seams,seamy,sears,seats,sects,sedan,sedge,seeds,seedy,seeks,seems,seeps,seers,segue,seize,sells,semen,semis,sends,senna,sense,sepal,sepia,septa,serer,serfs,serge,serum,serve,servo,setup,seven,sever,sewed,sewer,sexed,sexes,shack,shade,shads,shady,shaft,shags,shahs,shake,shaky,shale,shall,shalt,shame,shams,shank,shape,shard,share,shark,sharp,shave,shawl,sheaf,shear,sheds,sheen,sheep,sheer,sheet,shelf,shell,shied,shies,shift,shill,shims,shine,shins,shiny,ships,shire,shirk,shirr,shirt,shits,shoal,shock,shoes,shone,shook,shoos,shoot,shops,shore,short,shots,shout,shove,shown,shows,showy,shred,shrew,shrub,shrug,shuck,shuns,shunt,shush,shuts,shyer,shyly,sibyl,sicks,sided,sides,sidle,siege,sieve,sifts,sighs,sight,sigma,signs,silks,silky,sills,silly,silos,silts,since,sinew,singe,sings,sinks,sinus,sired,siren,sires,sisal,sises,sissy,sitar,sited,sites,sixes,sixth,sixty,sized,sizer,sizes,skate,skeet,skein,skews,skids,skied,skier,skies,skiff,skill,skimp,skims,skins,skips,skirt,skits,skulk,skull,skunk,slabs,slack,slags,slain,slake,slams,slang,slant,slaps,slash,slate,slats,slave,slays,sleds,sleek,sleep,sleet,slept,slews,slice,slick,slide,slime,slims,slimy,sling,slink,slips,slits,slobs,sloes,slogs,sloop,slope,slops,slosh,sloth,slots,slows,slued,slues,slugs,slump,slums,slung,slunk,slurp,slurs,slush,sluts,slyly,smack,small,smart,smash,smear,smell,smelt,smile,smirk,smite,smith,smock,smoke,smoky,smote,smuts,snack,snafu,snags,snail,snake,snaky,snaps,snare,snarl,sneak,sneer,snide,sniff,snipe,snips,snits,snobs,snoop,snoot,snore,snort,snots,snout,snows,snowy,snubs,snuff,snugs,soaks,soaps,soapy,soars,sober,socks,sodas,sofas,softy,soggy,soils,solar,soled,soles,solid,solos,solve,sonar,songs,sonic,sonny,sooth,sooty,soppy,sorer,sores,sorry,sorta,sorts,sough,souls,sound,soups,soupy,sours,souse,south,sowed,sower,space,spade,spake,spams,spank,spans,spare,spark,spars,spasm,spate,spats,spawn,spays,speak,spear,speck,specs,speed,spell,spend,spent,sperm,spews,spice,spicy,spied,spiel,spies,spike,spiky,spill,spine,spins,spiny,spire,spite,spits,splat,splay,split,spoil,spoke,spoof,spook,spool,spoon,spoor,spore,sport,spots,spout,sprat,spray,spree,sprig,spuds,spume,spunk,spurn,spurs,spurt,squab,squad,squat,squaw,squid,stabs,stack,staff,stage,stags,staid,stain,stair,stake,stale,stalk,stall,stamp,stand,stank,staph,stare,stark,stars,start,stash,state,stats,stave,stays,stead,steak,steal,steam,steed,steel,steep,steer,stein,stems,stent,steps,stern,stews,stick,sties,stiff,stile,still,stilt,sting,stink,stint,stirs,stoat,stock,stoic,stoke,stole,stomp,stone,stony,stood,stool,stoop,stops,store,stork,storm,story,stout,stove,stows,strap,straw,stray,strep,strew,strip,strop,strum,strut,stubs,stuck,studs,study,stuff,stump,stung,stunk,stuns,stunt,style,styli,suave,sucks,sudsy,suede,sugar,suing,suite,suits,sulks,sulky,sully,sumac,sumps,sunny,sunup,super,surer,surfs,surge,surly,sushi,swabs,swags,swain,swami,swamp,swank,swans,swaps,sward,swarm,swash,swath,swats,sways,swear,sweat,sweep,sweet,swell,swept,swift,swigs,swill,swims,swine,swing,swipe,swirl,swish,swoon,swoop,sword,swore,sworn,swung,sylph,syncs,synod,syrup,tabby,table,taboo,tacit,tacks,tacky,tacos,taffy,tails,taint,taken,taker,takes,tales,talks,tally,talon,tamed,tamer,tames,tamps,tango,tangs,tangy,tanks,tansy,taped,taper,tapes,tapir,tardy,tared,tares,taros,tarot,tarps,tarry,tarts,taser,tasks,taste,tasty,tatty,taunt,taupe,tawny,taxed,taxes,taxis,teach,teaks,teals,teams,tears,teary,tease,teats,techs,teems,teens,teeny,teeth,telex,tells,tempo,temps,tempt,tends,tenet,tenon,tenor,tense,tenth,tents,tepee,tepid,terms,terns,terry,terse,tests,testy,texts,thank,thaws,thees,theft,their,theme,there,these,theta,thick,thief,thigh,thine,thing,think,thins,third,thong,thorn,those,thous,three,threw,throb,throe,throw,thrum,thuds,thugs,thumb,thump,thyme,tiara,tibia,ticks,tidal,tided,tides,tiers,tiffs,tiger,tight,tilde,tiled,tiles,tills,tilts,timed,timer,times,timid,tines,tinge,tings,tinny,tints,tipsy,tired,tires,titan,tithe,title,tizzy,toads,toady,toast,today,toddy,togas,toils,toked,token,tokes,tolls,tombs,tomes,tonal,toned,toner,tones,tongs,tonic,tonne,tools,tooth,toots,topaz,topic,toque,torch,torso,torte,torts,torus,total,toted,totem,totes,touch,tough,tours,touts,towed,towel,tower,towns,toxic,toxin,toyed,trace,track,tract,trade,trail,train,trait,tramp,trams,traps,trash,trawl,trays,tread,treat,treed,trees,treks,trend,tress,triad,trial,tribe,trice,trick,tried,tries,trike,trill,trims,trios,tripe,trips,trite,troll,tromp,troop,trope,troth,trots,trout,troys,truce,truck,trued,truer,trues,truly,trump,trunk,truss,trust,truth,tryst,tubas,tubby,tubed,tuber,tubes,tucks,tufts,tulip,tulle,tumid,tummy,tunas,tuned,tuner,tunes,tunic,tunny,turds,turfs,turns,tusks,tutor,tutus,tuxes,twain,twang,tweak,tweed,tweet,twerk,twerp,twice,twigs,twill,twine,twins,twirl,twist,twits,tying,tykes,typed,types,typos,tyros,udder,ulcer,ulnae,ultra,umbel,umber,umiak,umped,unbar,uncle,uncut,under,undid,undue,unfit,unify,union,unite,units,unity,unman,unpin,unsay,unset,untie,until,unwed,unzip,upend,upped,upper,upset,urban,urged,urges,urine,usage,users,usher,using,usual,usurp,usury,uteri,utter,uvula,vague,vales,valet,valid,value,valve,vamps,vanes,vaped,vapes,vapid,vases,vasts,vault,vaunt,veeps,veers,vegan,veils,veins,velds,venal,vends,venom,vents,venue,verbs,verge,verse,verve,vests,vetch,vexed,vexes,vials,viand,vibes,vicar,viced,vices,video,views,vigil,viler,villa,vines,vinyl,viola,viols,viper,viral,vireo,virus,visas,vised,vises,visit,visor,vista,vital,vivas,vivid,vixen,vocal,vodka,vogue,voice,voids,voile,voles,volts,vomit,voted,voter,votes,vouch,vowed,vowel,vulva,vying,wacko,wacks,wacky,waded,wader,wades,wadis,wafer,wafts,waged,wager,wages,wagon,waifs,wails,waist,waits,waive,waked,waken,wakes,waled,wales,walks,walls,waltz,wands,waned,wanes,wanly,wanna,wants,wards,wares,warms,warns,warps,warts,warty,wasps,waste,watch,water,watts,waved,waver,waves,waxed,waxen,waxes,weals,weans,wears,weary,weave,wedge,weeds,weedy,weeks,weeps,weepy,weest,wefts,weigh,weird,weirs,welds,wells,welsh,welts,wench,wends,wetly,whack,whale,whams,wharf,whats,wheal,wheat,wheel,whelk,whelp,whens,where,whets,which,whiff,while,whims,whine,whiny,whips,whirl,whisk,whist,white,whits,whole,whoop,whore,whorl,whose,wicks,widen,wider,widow,width,wield,wight,wikis,wilds,wiled,wiles,wills,wilts,wimps,wimpy,wince,winch,winds,windy,wined,wines,wings,winks,winos,wiped,wiper,wipes,wired,wires,wiser,wises,wisps,wispy,witch,witty,wives,woken,wolfs,woman,wombs,women,woods,woody,wooed,wooer,woofs,woozy,words,wordy,works,world,worms,wormy,worry,worse,worst,worth,would,wound,woven,wowed,wrack,wraps,wrath,wreak,wreck,wrens,wrest,wring,wrist,write,writs,wrong,wrote,wroth,wrung,wryer,wryly,xenon,xylem,yacht,yahoo,yanks,yards,yarns,yawed,yawls,yawns,yeahs,yearn,years,yeast,yells,yelps,yeses,yield,yodel,yogis,yoked,yokel,yokes,yolks,young,yours,youth,yowls,yucca,yucky,yummy,zebra,zebus,zeros,zests,zilch,zincs,zings,zippy,zonal,zoned,zones,zooms".split(","));
 const ANSWERS = "court,clash,sugar,album,dozen,proud,twice,flash,crash,lover,brain,force,worth,shove,cough,share,layer,trend,whale,unity,punch,frown,sword,scarf,awful,mouth,light,patch,beach,urban,range,liver,tough,stone,grant,buyer,honey,party,owner,scrap,begun,disco,dealt,lucky,deity,frank,pitch,along,thank,swept,stake,voice,rusty,clone,maybe,lower,fetch,cause,wrote,token,brief,stare,doing,wreck,whole,slept,march,close,vinyl,house,truck,white,relay,basic,vague,batch,align,skirt,spout,blind,amuse,spite,axiom,query,brown,right,think,worst,woken,ideal,trade,often,claim,drank,throw,orbit,after,stark,acorn,alien,sharp,straw,drive,write,brake,model,story,optic,spoke,young,grade,sport,board,equal,weary,lousy,screw,world,shape,upset,spent,decay,prove,panel,prose,chunk,false,child,could,delta,giant,stuck,brush,woman,money,teach,today,point,drain,purge,stair,grave,acute,shelf,cruel,glory,touch,train,shiny,sauce,glove,stand,shaky,pulse,ample,equip,spoil,noble,truly,value,cover,nurse,wrath,fight,sadly,short,farce,forty,given,other,noisy,shade,snail,chief,nicer,arose,laser,radio,field,crush,first,birth,cramp,judge,fudge,irony,group,grasp,block,cater,laugh,earth,forth,tiger,realm,swamp,valid,blink,freak,trace,admit,hasty,month,drink,taken,aloud,slice,smith,youth,phone,draft,clean,debug,enjoy,vocal,trail,newly,grind,shake,shirt,react,count,fluid,using,sixty,angry,scale,suite,audio,exist,might,stamp,irate,unify,clear,watch,risky,smile,trick,reign,graph,choir,scope,curly,chord,heavy,width,rhyme,paste,crazy,flesh,badge,blown,merit,alter,sweat,groan,opera,maize,fruit,extra,guide,south,bound,habit,horse,since,taker,match,stock,water,speak,pride,roman,usage,space,mayor,image,agent,knife,prime,chalk,blast,smoke,stole,abide,vouch,store,media,devil,steal,phase,minor,aside,steam,plate,storm,pound,north,threw,pilot,angle,raise,safer,shift,drawn,rival,angel,until,grand,shock,witch,havoc,grace,amend,organ,diary,found,above,trunk,table,snack,delay,charm,stack,faint,beast,polar,solve,split,pause,learn,broke,shone,maker,royal,spray,mercy,tower,dogma,avoid,crawl,movie,paint,saint,adult,tying,swing,uncle,super,magic,human,alert,rough,empty,metro,sight,quick,quote,sixth,route,daily,began,pedal,plain,least,hairy,finer,unite,shout,round,chest,sober,voter,arise,cable,flush,ratio,eight,ocean,quest,hardy,index,cider,great,cheap,badly,mouse,panic,alone,crown,noise,stale,begin,weigh,vowel,piano,guard,scare,broad,vital,dance,crisp,front,solar,metal,stage,final,depth,break,heart,would,drove,meant,spare,ghost,fresh,plant,third,beard,wrong,hotel,brave,cheat,entry,grown,weird,alike,cream,owing,doubt,swear,slang,actor,chose,below,chart,slope,incur,squad,lunch,ought,forum,those,shine,quiet,crude,juice,input,dream,wiser,faith,crowd,thing,wound,fault,risen,chair,spike,rapid,shame,study,quite,yield,slide,women,under,handy,spend,outer,joint,being,imply,thick,exact,trash,waste,early,sound,lyric,smart,wrist,bread,style,built,swore,cloud,bunch,fancy,flour,grain,froze,bench,power,print,lemon,heard,burst,bring,night,track,fairy,adopt,drift,lying,fraud,moral,dirty,lodge,halve,frame,infer,nasty,gnome,place,borne,brand,brick,plane,reply,flute,novel,coast,guest,blank,logic,float,climb,music,major,shown,flown,about,diner,strip,while,alive,prone,burnt,mount,blame,tribe,stray,ethic,older,build,anger,naive,sneak,prize,chain,amber,sworn,black,chase,whose,video,score,wider,quota,thief,pinch,worse,their,large,flame,topic,argue,abort,curve,price,blade,stick,reach,later,trial,ready,relax,cloth,thumb,craft,tread,solid,timer,dusty,chide,snowy,smock,debit,extol,mousy,thyme,lingo,coral,stank,flare,adore,fiend,truce,splat,brisk,stump,fable,broth,gauze,shack,scrub,pecan,drape,flank,limbo,slime,mourn,spank,flair,piety,onset,quilt,nomad,churn,croak,duvet,midst,daunt,twang,dwarf,inlay,quash,sloth,bride,lofty,dowry,loath,audit,tonal,clerk,smelt,qualm,clang,cling,debut,crate,gaunt,hover,yodel,topaz,tardy,cedar,apron,flask,roast,olive,snore,smite,pique,pesky,dumpy,rivet,sedan,strum,pushy,slunk,moist,deign,wring,sling,shuck,askew,endow,manly,slung,bland,facet,recap,shore,gaudy,hinge,impel,neigh,trawl,overt,scram,choke,jerky,swift,flirt,wrest,syrup,juicy,grope,towel,feint,poach,lanky,fetid,slant,lurid,aglow,skimp,dwelt,shave,calve,notch,erupt,gable,snort,gourd,gnash,covet,graft,adept,spire,focal,glare,fishy,tulip,slick,prowl,vault,roach,globe,spark,edict,grape,budge,stain,snake,bingo,swipe,lapse,frisk,dusky,wreak,azure,jaunt,corny,mangy,dough,crest,brunt,haunt,feign,wager,crony,ashen,latex,unfit,knead,liken,salty,ghoul,deify,adorn,melon,rouge,smoky,rhino,stink,shirk,banjo,flung,yacht,lunge,anvil,heron,hotly,plume,swine,medal,chasm,sidle,bumpy,ridge,bandy,bugle,cower,filet,jumpy,aloft,slimy,relic,pudgy,viper,shark,balmy,prick,beady,exult,growl,hoard,atone,avert,flake,yeast,porch,mange,amble,gavel,chime,tempo,wince,latch,whine,prank,cleft,scowl,ebony,upend,sinew,twirl,scant,valet,stony,waist,haste,mushy,rinse,blitz,foamy,maple,girth,dairy,rugby,remit,scary,berth,craze,waltz,tonic,spine,ultra,evict,tinge,mirth,leash,gawky,prong,resin,fungi,birch,shire,surly,snout,wheat,bathe,miser,barge,robin,clank,chewy,chant,motif,crept,tidal,itchy,burly,pleat,hound,chimp,clung,flaky,chore,shady,frail,lunar,prawn,aspen,guile,scent,curio,lathe,dingy,abode,braid,stoke,rebut,flock,bravo,clove,ankle,macho,awoke,bleak,slate,sting,brawn,singe,buxom,psalm,lumpy,repay,thorn,peril,brine,wagon,omega,laden,forte,tunic,scalp,exalt,flunk,leafy,adobe,ounce,decoy,stalk,stave,smirk,woven,bushy,cadet,carve,whisk,graze,briny,mason,brink,basil,cloak,blend,leaky,niche,tenor,squid,gamut,bagel,shaft,feast,gnarl,bough,musty,picky,strew,manor,canoe,decry,swirl,slain,scout,pasty,elbow,venom,lucid,clasp,gulch,stove,slack,froth,blurt,quark,comet,cagey,navel,agile,proxy,showy,gruel,drawl,husky,vying,homey,rayon,sulky,cameo,pokey,peony,ulcer,crust,abhor,chirp,usher,stork,heady,nifty,dimly,bleat,viral,hazel,fount,speck,petal,madly,drone,spade,guise,blare,enact,mound,stung,angst,brute,pluck,purse,crave,murky,crumb,smear,blond,skein,sandy,clout,fiery,gaily,nobly,lithe,flout,caulk,douse,pansy,gusty,wharf,clown,untie,jumbo,poise,waken,hovel,quirk,pearl,antic,filth,carol,spicy,tepid,denim,scold,quake,befit,sprig,whack,slake,spore,polka,pouch,botch,rogue,mulch,stunk,tango,trump,scaly,saucy,inept,stomp,scorn,daisy,inlet,baste,tweak,talon,boast,crane,chute,caper,depot,motel,snarl,blimp,blaze,plank,quail,windy,satin,thump,ravel,rainy,chafe,dirge,snipe,ivory,raven,acrid,spate,sonic,brash,mural,twine,waive,cargo,snare,spice,hyena,widen,molar,grime,skate,quart,frond,bulge,prune,peach,hefty,winch,spurt,oxide,smack,regal,gland,plaid,glaze,probe,swung,rocky,shrub,wispy,wrung,spawn,frock,aptly,nudge,plumb,tacky,surge,plush,cabin,strap,candy,plead,shunt,aisle,spurn,tramp,suave,foist,wield,thong,shrew,bayou,snide,doily,fleck,tawny,filmy,fluke,bison,nymph,blunt,grove,frost,squat,scour,retch,filch,shawl,glint,gloat,gripe,foray,glade,torch,penal,whirl,perch,vista,mealy,baron,dunce,vogue,hoist,blush,forge,soapy,yearn,sheaf,brawl,viola,glide,gleam,perky,flint,wordy,manic,basin,spunk,pithy,flora,tipsy,humid,clamp,clime,shrug,guild,pivot,baton,grate,serum,spear,bacon,mango,goner,swarm,toxic,downy,milky,shoal,modal,rouse,inert,marsh,cleat,crypt,fling,grimy,crank,foyer,finch,haven,quack,ripen,wafer,munch,louse,clump,knelt,creak,mince,broil,salve,staid,bulky,privy,belch,clink,grunt,scald,patio,salon,liven,amply,slink,stern,epoch,zebra,brace,gravy,flick,caste,misty,lance,throb,cobra,visor,siren,lurch,shear,prism,steak,parch,slump,mauve,rowdy,camel,champ,envoy".split(",");
+const EASY = "stage,along,sixth,novel,brake,right,share,doing,reach,music,plane,whose,swear,dream,drink,power,ghost,laugh,fairy,prove,voter,often,prize,cover,mouse,under,optic,flown,frame,today,scope,guard,lyric,chalk,human,write,super,grind,daily,radio,round,angle,below,final,uncle,shift,spoil,month,scarf,black,flesh,drawn,brown,amuse,proud,batch,court,shape,diner,slang,lower,skirt,force,begin,choir,buyer,froze,women,weird,rapid,trunk,space,split,major,scrap,flush,coast,alter,slope,cheat,bring,logic,charm,given,mercy,youth,broad,blink,heart,aloud,ocean,usage,arise,anger,sugar,forum,farce,study,metal,stark,sworn,hasty,fancy,swore,water,think,noble,depth,devil,rival,young,first,owner,clash,piano,faint,metro,brush,model,swept,naive,alone,south,movie,sharp,ethic,phase,tiger,pause,vocal,shock,sadly,throw,light,match,alike,align,sober,stale,debug,plate,quiet,alien,thing,drive,worth,climb,sword,least,incur,delta,plain,dealt,cheap,stake,deity,chain,curly,dogma,doubt,empty,polar,weigh,tying,sweat,float,witch,route,fight,being,honey,print,shelf,table,disco,spent,truly,magic,woman,slide,large,decay,trick,basic,would,giant,great,graph,topic,delay,shove,thank,bench,crisp,train,could,grade,night,wrist,alert,equip,cloth,fluid,might,curve,ideal,drift,crown,vinyl,weary,paste,taker,crazy,scale,bread,rusty,score,snack,early,clear,hairy,spare,liver,handy,chest,vital,house,infer,imply,rough,paint,actor,minor,drove,solve,speak,mount,fruit,worse,valid,touch,flour,squad,sneak,layer,merit,teach,solar,judge,quick,punch,hardy,cream,cramp,dance,world,sixty,stray,groan,built,strip,taken,shirt,truck,spike,twice,grave,crawl,tribe,angel,media,other,blind,chair,block,faith,lying,fresh,stair,until,argue,wider,glove,arose,badly,yield,freak,cider,wrote,brief,roman,third,unify,field,knife,nicer,relax,sport,thief,awful,while,group,enjoy,brand,crude,pinch,shake,beast,chief,ample,unity,wrath,reply,began,threw,panel,mayor,panic,aside,phone,outer,abide,spoke,solid,prone,blast,broke,angry,older,halve,wreck,agent,owing,quota,straw,north,pound,axiom,lodge,wound,rhyme,quote,lunch,steal,story,cater,organ,diary,cloud,acorn,brave,false,shame,point,snail,amend,stamp,audio,chase,hotel,tower,frank,exist,reign,glory,slice,smith,smart,irate,upset,horse,craft,dozen,store,pitch,beard,sound,raise,drain,grown,patch,grace,ready,birth,trend,found,avoid,suite,shine,flash,pilot,vouch,spray,blown,wrong,tough,stare,blank,forty,havoc,equal,cough,trash,brick,price,shout,track,spend,lemon,waste,moral,maker,album,safer,using,voice,relay,grand,dirty,quest,scare,style,range,noisy,prime,admit,spout,whole,shade,since,prose,amber,forth,timer,crush,nasty,nurse,trial,blame,royal,thick,tread,above,vague,watch,mouth,thumb,risen,gnome,adopt,ought,beach,value,meant,stone,heavy,after,joint,screw,opera,pride,noise,swamp,extra,shiny,borne,realm,child,front,plant,crash,guest,begun,claim,chunk,drank,bound,lucky,react,their,input,short,purge,vowel,chord,earth,shone,stand,lover,white,trade,abort,stack,clean,exact,smile,later,token,storm,bunch,fault,learn,pedal,entry,stuck,shaky,maybe,heard,march,orbit,chose,burnt,blade,break,flame,cruel,count,spite,grant,shown,sauce,steam,trail,worst,stock,finer,flute,ratio,saint,eight,fudge,urban,video,image,slept,acute,woken,unite,build,lousy,pulse,cause,crowd,dusty,laser,clone,board,close,sight,stick,chart,newly,quite,wiser,habit,guide,maize,brain,those,grasp,smoke,irony,juice,burst,place,fetch,adult,swing,about,badge,draft,stole,trace,risky,cable,whale,fraud,index,party,alive,frown,grain,money,width,query".split(",");
 const STARTS = "added,aimed,backs,based,bases,basic,basis,bears,books,boxes,bytes,calls,cards,cares,cases,coded,codes,comes,costs,cover,daily,dated,dates,deals,dealt,deems,discs,doors,dozen,eaten,enter,facts,fails,falls,feeds,feels,fewer,filed,fills,fixed,folks,force,forms,forth,fully,funds,funny,gains,games,given,gives,goods,hands,handy,hangs,happy,heads,hears,hides,holds,holes,hoped,hopes,hotel,joins,jumps,keeps,kills,label,lacks,lands,lasts,later,leads,level,liked,lists,lived,loads,locks,looks,loses,lower,lucky,major,marks,means,meant,meets,messy,model,money,moral,moved,moves,named,names,nasty,needs,never,north,noted,notes,novel,other,outer,owner,pages,pairs,paper,parts,party,payed,picks,posts,power,pulls,putts,range,rapid,rates,reads,ready,refer,river,rooms,rules,sadly,safer,sales,saved,saves,seeks,seems,sells,sends,seven,sides,silly,since,sizes,solid,sorts,taken,takes,talks,tanks,tapes,tasks,taste,teeth,tells,tends,terms,tests,threw,timed,token,turns,typed,types,valid,votes,waits,walks,walls,wants,warns,waste,water,wears,weeks,white,wider,wills,women,words,works,worth,write,years,aided,armed,baked,bakes,balls,bands,banks,barks,baths,beans,beard,beats,beers,bells,bends,bills,birds,boats,bogus,boils,bombs,bones,bonus,boots,bored,bores,brass,bucks,bulbs,burns,burnt,buses,cakes,camps,cared,cased,casts,cater,cells,chops,cider,cited,coats,coins,cooks,cools,coped,copes,crops,cured,cures,curly,damns,dared,dares,deeds,deter,dials,disco,dived,dooms,doses,ducks,dumps,dusty,eager,earns,eater,faced,faces,fears,fever,films,fired,firms,flags,flaws,focus,folds,fonts,foods,fools,forty,fumes,fussy,gates,gears,genes,gifts,girls,hacks,hairs,halls,halts,hardy,hasty,hated,hates,heats,heels,hided,hills,hired,homes,honey,hooks,hosts,hunts,hurts,jeans,jelly,joked,jokes,jolly,kicks,kings,laser,layer,leans,lemon,lends,libel,lifts,limbs,liver,loans,loops,lords,loved,lover,loves,lumps,lungs,lurks,mails,mains,maker,mayor,meals,meter,moans,modes,moons,mucks,myths,nails,naked,nests,newer,nicks,nodes,noses,opted,owned,packs,paged,pains,panel,pants,parks,paste,paths,peaks,peers,pends,petty,pills,poems,poets,polls,ports,posed,poses,pours,pumps,punts,raced,races,racks,raids,rails,rains,ranks,rants,rarer,rated,raved,raves,realm,rends,rests,rides,rings,risen,rises,risks,risky,roads,rocks,roles,rolls,roots,routs,ruled,ruler,rusty,sacks,sails,screw,seals,seats,sects,sexes,sheds,sided,sings,sized,sober,socks,soles,songs,stems,steps,sunny,super,tacks,tails,taker,tales,taxes,teams,tears,tempt,tenth,texts,tiger,timer,tired,tools,tower,tubes,tuned,utter,vends,voted,voter,vowel,waded,wades,wages,waked,wakes,warms,warps,waved,waves,wiped,wired,wiser,woken,woods,worms,yards,zones".split(",");
 const COMMON = new Set("about,above,acted,added,admit,adopt,after,again,agree,ahead,aimed,alarm,album,alias,alive,allow,alone,along,alter,amuse,angle,angry,annoy,apart,apple,apply,areas,argue,arise,aside,asked,avoid,awake,award,aware,awful,backs,badly,based,bases,basic,basis,bears,began,begin,begun,being,below,binds,bites,black,blame,blank,block,board,books,borne,bound,boxes,brand,break,brief,bring,broke,brown,build,built,bytes,calls,cards,cares,carry,cases,catch,cause,cease,chain,chair,chaos,chars,cheap,check,child,chips,chose,claim,class,clean,clear,clock,close,coded,codes,comes,costs,could,count,court,cover,crash,crazy,crisp,cross,cycle,daily,dated,dates,deals,dealt,deems,delay,depth,digit,dirty,discs,ditto,doing,doors,doubt,dozen,drawn,draws,dream,drink,drive,drops,drove,early,earth,eaten,edits,eight,elect,empty,ended,enemy,enjoy,enter,entry,equal,error,evens,event,every,exact,exist,extra,facts,fails,faith,falls,false,fancy,fatal,fault,feeds,feels,fewer,field,fight,filed,files,fills,final,finds,first,fixed,fixes,flash,flied,flies,float,floor,flown,folks,force,forms,forth,found,frame,fresh,fries,front,fully,funds,funny,gains,games,given,gives,glass,going,goods,grand,grant,graph,grave,great,green,grind,gross,group,grown,grows,guard,guess,guide,habit,hands,handy,hangs,happy,heads,heard,hears,heart,heavy,hello,helps,hence,hides,hints,holds,holes,hoped,hopes,horse,hotel,hours,house,human,hurry,ideal,ideas,image,imply,index,inner,input,issue,items,joins,joint,judge,jumps,keeps,kills,kinds,knock,known,knows,label,lacks,lands,large,lasts,later,leads,learn,least,leave,legal,level,light,liked,likes,limit,lines,links,lists,lived,lives,loads,local,locks,logic,looks,loose,lorry,loses,lower,lucky,lunch,lying,magic,major,makes,march,marks,marry,match,maybe,means,meant,media,meets,merit,messy,metal,might,miles,minds,minor,mixed,mixes,model,money,month,moral,mouth,moved,moves,movie,music,naive,named,names,nasty,needs,never,nicer,night,noise,noisy,north,noted,notes,novel,occur,offer,often,older,omits,opens,order,other,ought,outer,owing,owner,pages,pairs,paper,parts,party,patch,pause,payed,peace,phase,phone,picks,piece,place,plain,plane,plans,plant,plays,plots,point,posts,pound,power,press,price,prime,print,prior,prone,proof,prove,pulls,putts,queue,quick,quiet,quite,quits,quote,radio,raise,range,rapid,rates,reach,react,reads,ready,refer,reply,right,river,rooms,rough,round,route,rules,sadly,safer,saint,sales,saved,saves,scale,scene,score,scrap,seeks,seems,sells,sends,sense,serve,seven,shall,shame,shape,share,sharp,sheet,shelf,shell,shift,shoot,shops,short,shown,shows,shuts,sides,sight,signs,silly,since,sites,sizes,skill,sleep,small,smile,solid,solve,sorry,sorts,sound,south,space,spare,speak,speed,spell,spend,spent,spite,split,spoke,spots,staff,stage,stand,start,state,stays,steal,stick,still,stock,stone,stood,stops,store,story,stuck,study,stuff,style,sugar,suits,table,taken,takes,talks,tanks,tapes,tasks,taste,teach,teeth,tells,tends,terms,tests,thank,their,there,these,thing,think,third,those,three,threw,throw,tight,timed,times,title,today,token,tooth,topic,total,touch,trace,track,train,traps,trash,treat,trees,trial,trick,tried,tries,truck,truly,trunk,trust,truth,turns,twice,tying,typed,types,under,unite,units,until,upper,upset,usage,users,using,usual,vague,valid,value,video,views,visit,vital,voice,votes,waits,walks,walls,wants,warns,waste,watch,water,wears,weeks,weird,wheel,where,which,while,white,whole,whose,wider,wills,woman,women,words,works,world,worry,worse,worst,worth,would,write,wrong,wrote,years,young,yours,abide,abort,acorn,actor,acute,adapt,adult,agent,aided,alert,alien,align,alike,aloud,alpha,amaze,amber,amend,ample,angel,anger,arena,armed,arose,array,arrow,ashes,asset,atlas,atoms,audio,await,axiom,badge,baked,bakes,balls,banal,bands,banks,barks,batch,baths,beach,beans,beard,beast,beats,beers,bells,bench,bends,bible,bills,birds,birth,blade,blast,bless,blind,blink,bliss,blown,blows,blues,blurb,boats,bogus,boils,bombs,bones,bonus,boost,boots,bored,bores,brain,brake,brass,brave,bread,breed,brick,broad,brush,bucks,bulbs,bunch,burns,burnt,burst,buses,buyer,cable,cakes,camps,cared,cased,casts,cater,cells,chalk,chaps,charm,chart,chase,chats,cheat,cheek,cheer,chess,chest,chews,chief,choir,chops,chord,chuck,chunk,cider,circa,cited,cites,civil,clash,click,cliff,climb,clips,clone,cloth,cloud,clubs,clues,coach,coast,coats,coins,colon,comic,comma,cooks,cools,coped,copes,cough,crack,craft,cramp,crass,crawl,cream,creed,creep,cried,cries,crops,crowd,crown,crude,cruel,crush,cubic,cured,cures,curly,curry,curve,cynic,damns,dance,dared,dares,debug,decay,deeds,deity,delta,dense,deter,devil,dials,diary,dined,diner,dines,disco,dived,dives,dodge,dogma,dooms,doses,draft,drags,drain,drama,drank,dread,dress,dried,dries,drift,drill,drips,drums,ducks,dummy,dumps,dusty,eager,eagle,earns,eater,edges,elite,embed,equip,erase,essay,ethic,evils,exams,exits,faced,faces,faint,fairy,farce,fears,fence,fetch,fever,fifth,fifty,films,fined,finer,fines,fired,fires,firms,fizzy,flags,flame,flaws,fleet,flesh,flips,flood,flour,flows,fluid,flush,flute,focus,folds,fonts,foods,fools,forty,forum,frank,fraud,freak,freed,frees,fried,frogs,frown,froze,fruit,fudge,fumes,furry,fussy,fuzzy,gates,gears,genes,genre,ghost,giant,gifts,girls,glory,glove,glows,gnome,goals,goody,grabs,grace,grade,grain,grasp,grass,greed,grips,groan,guest,hacks,hairs,hairy,halls,halts,halve,hardy,harsh,hasty,hated,hates,havoc,heats,heels,hided,hills,hired,hires,hobby,homes,honey,hooks,hosts,hunts,hurts,icons,idiom,idiot,inane,incur,infer,irate,irony,jeans,jelly,joked,jokes,jolly,juice,keyed,kicks,kings,knees,knife,laser,laugh,layer,leans,lemon,lends,libel,lifts,limbs,lined,liver,loans,lobby,lodge,loops,lords,lousy,loved,lover,loves,loyal,lumps,lungs,lurks,lyric,mails,mains,maize,maker,males,mania,mayor,meals,mends,menus,mercy,merge,merry,meter,metro,mimic,mined,mines,minus,mists,moans,modes,moons,moron,motor,motto,mount,mouse,mucks,mummy,myths,nails,naked,nerve,nests,newer,newly,nicks,noble,nodes,noses,nouns,nurse,obeys,ocean,oddly,onion,opera,opted,optic,orbit,organ,owned,ozone,packs,paged,pains,paint,panel,panic,pants,parks,paste,paths,peaks,pedal,peers,pence,pends,penny,petty,photo,piano,piles,pills,pilot,pinch,pints,pipes,pitch,pizza,plate,plugs,poems,poets,polar,polls,ports,posed,poses,pours,prays,pride,prize,prose,proud,pulse,pumps,punch,punts,pupil,purge,queen,query,quest,quota,raced,races,racks,radar,raids,rails,rains,ranks,rants,rarer,rated,ratio,raved,raves,razor,realm,reign,relax,relay,rends,renew,reset,rests,reuse,rhyme,rides,rigid,rings,risen,rises,risks,risky,rival,roads,robot,rocks,roles,rolls,roman,roots,routs,royal,ruins,ruled,ruler,rural,rusty,sacks,sails,sauce,scans,scare,scarf,scope,screw,seals,seats,sects,sexes,shade,shake,shaky,sheds,sheep,sheer,shine,shiny,ships,shirt,shock,shoes,shone,shook,shots,shout,shove,sided,sings,sinks,sixth,sixty,sized,skips,skirt,skull,slang,slash,slept,slice,slide,slips,slope,slots,slows,smart,smash,smell,smith,smoke,snack,snail,sneak,sniff,sober,socks,solar,soles,songs,souls,spies,spike,spill,spits,spoil,spoof,spool,sport,spout,spray,squad,stack,stair,stake,stale,stall,stamp,stare,stark,stars,steam,steel,steep,steer,stems,steps,stiff,stirs,stole,storm,straw,stray,strip,stuns,stunt,suite,sunny,super,swamp,swaps,swear,sweat,sweep,sweet,swept,swims,swing,sword,swore,sworn,tacks,tails,taker,tales,taxes,teams,tears,tempt,tense,tenth,terse,texts,theft,theme,thick,thief,thous,thumb,tiger,tiles,timer,tired,tires,toast,tones,tools,tough,tower,towns,trade,trail,tread,trend,tribe,trips,troop,tubes,tuned,tunes,tutor,twins,twist,uncle,undid,unify,union,unity,urban,urged,urges,utter,valve,vends,venue,verbs,verse,vinyl,virus,vocal,voted,voter,vouch,vowel,waded,wades,wages,waked,wakes,warms,warps,waved,waves,weary,weigh,whale,whoop,width,winds,wines,wings,wiped,wipes,wired,wires,wiser,witch,witty,wives,woken,woods,worms,wound,wraps,wrath,wreck,wrist,yards,yield,youth,zeros,zones,aback,abate,abbey,abbot,abets,abhor,abode,abyss,ached,aches,acids,acres,acrid,adage,adept,adobe,adore,adorn,affix,afoot,agile,aglow,aides,ailed,aired,aisle,algae,alibi,allay,alley,allot,alloy,aloft,aloof,altar,altos,amass,amble,amiss,amply,angst,ankle,annex,annul,antic,anvil,aorta,apron,aptly,arced,arias,aroma,ashed,ashen,askew,aspen,asses,atone,attic,audit,aunts,aural,auras,autos,avail,avert,avows,awoke,axles,azure,babes,bacon,bagel,baggy,bails,baits,balds,baled,bales,balms,balmy,bandy,bangs,banjo,barbs,bards,bared,barer,bares,barge,barns,baron,basil,basin,basks,baste,bathe,baton,bawls,bayed,bayou,beads,beady,beaks,beams,beech,beefs,beefy,beets,befit,beige,belch,belie,belly,belts,bents,beret,berry,berth,beset,bests,bides,biked,bikes,bingo,biped,birch,bison,blabs,bland,blare,blaze,bleak,bleat,bleed,blend,blimp,blips,blitz,blobs,blocs,blogs,blond,bloom,blots,blued,bluff,blunt,blurs,blurt,blush,boars,boast,boded,bodes,bolts,bonds,boned,booby,booed,booms,boons,boors,booth,booty,booze,bosom,bossy,botch,bough,bouts,bowed,bowls,boxed,brace,brags,braid,brash,brats,bravo,brawl,brawn,brays,brews,bribe,bride,brims,brine,brink,briny,brisk,broil,brood,brook,broom,broth,brows,brunt,brute,buddy,budge,buffs,buggy,bugle,bulge,bulks,bulky,bulls,bully,bumps,bumpy,bunks,bunny,buoys,burly,burps,burro,burrs,bushy,busts,butte,butts,buxom,byway,cabin,cacao,cache,cacti,cadet,caged,cages,cagey,caked,calms,calve,camel,cameo,canal,candy,caned,canes,canny,canoe,canon,caped,caper,capes,carat,cargo,carol,carps,carts,carve,casks,caste,caulk,caved,caves,cawed,cedar,ceded,cedes,cello,cents,chafe,chaff,champ,chant,chasm,cheep,chefs,chewy,chick,chide,chill,chime,chimp,chins,chirp,choke,chore,chows,chugs,chums,churn,chute,cinch,civic,clack,clamp,clams,clang,clank,clans,claps,clasp,claws,cleat,clefs,cleft,clerk,clime,cling,clink,cloak,clods,clogs,clots,clout,clove,clown,cluck,clued,clump,clung,coals,cobra,cocks,cocky,cocoa,coils,coked,cokes,colds,colic,colts,comas,combs,comet,cones,cooed,coops,coral,cords,cored,cores,corks,corns,corny,corps,couch,coups,coves,covet,cowed,cower,crabs,crags,crams,crane,crank,crate,crave,craze,creak,creek,crepe,crept,crest,crews,cribs,croak,crock,crony,crook,croon,crows,crumb,crust,crypt,cubed,cubes,cuffs,culls,cults,curbs,curds,curio,curls,cysts,daddy,dairy,daisy,dally,dames,damps,dandy,darns,darts,daubs,daunt,dawns,dazed,dazes,deans,dears,debit,debts,debut,decks,decoy,decry,deeps,defer,deify,deign,delis,delve,denim,dents,depot,desks,diced,dices,diets,diked,dills,dimes,dimly,dingy,direr,dirge,disks,ditty,dizzy,docks,doers,doily,doled,doles,dolls,dolly,domed,domes,donor,doped,dopes,dosed,doted,dotes,dough,douse,doves,dowdy,downs,downy,dowry,dozed,dozes,drabs,drape,drawl,dregs,drier,droll,drone,drool,droop,dross,dryer,ducts,duded,dudes,duels,duets,dukes,dulls,dully,dumpy,dunce,dunes,dungs,dunks,dunno,duped,dupes,dusky,dusts,duvet,dwarf,dwell,dwelt,earls,eased,easel,eases,eaves,ebbed,ebony,edged,edger,edict,eerie,egged,eject,elbow,elder,elegy,elope,elude,elves,ember,emirs,emits,enact,endow,enema,ensue,envoy,epics,epoch,erect,erode,erred,erupt,ether,ethos,evade,evict,evoke,exalt,excel,exert,exile,expel,extol,exude,exult,fable,facet,faded,fades,fairs,faked,fakes,famed,fangs,fared,fares,farms,fasts,fated,fates,fatty,fauna,fawns,fazed,fazes,feast,feats,feign,feint,fells,felts,fends,ferns,ferry,feted,fetid,fetus,feuds,fiend,fiery,filch,filet,filly,filmy,filth,finch,fishy,fists,fives,flail,flair,flake,flaky,flank,flaps,flare,flask,flats,fleas,fleck,flees,flick,fling,flint,flirt,flits,flock,flogs,flops,flora,floss,flout,flues,fluff,fluke,flung,flunk,foals,foams,foamy,focal,foggy,foils,foist,folly,foots,foray,fords,fores,forge,forgo,forks,forte,forts,fouls,fount,fours,fowls,foxed,foxes,foyer,frail,frays,freer,frets,friar,frill,frisk,frock,frond,frost,froth,fuels,fulls,fumed,fungi,furls,fused,fuses,gable,gaily,gaits,galas,gales,galls,gamed,gamma,gamut,gangs,gaped,gapes,garbs,gases,gasps,gated,gaudy,gauge,gaunt,gauze,gavel,gawks,gawky,gazed,gazes,geese,gelds,genie,genii,gents,genus,germs,ghoul,giddy,gilds,gills,gilts,gimme,girth,glade,glads,gland,glare,glaze,gleam,glens,glide,glint,gloat,globe,gloom,gloss,glued,glues,gluts,gnarl,gnash,gnats,gnaws,goads,goats,golds,golfs,goner,gongs,gonna,gooey,goofs,goofy,goons,goose,gored,gores,gorge,gouge,gourd,gowns,graft,grams,grape,grate,gravy,graze,greet,grids,grill,grime,grimy,grins,gripe,grits,groom,grope,grove,growl,grubs,gruel,gruff,grunt,guild,guile,guise,gulch,gulfs,gulls,gully,gulps,gummy,guppy,gurus,gusts,gusty,guyed,hails,haled,hales,halos,hared,hares,harks,harms,harps,harry,harts,haste,hatch,hauls,haunt,haven,haves,hawks,hayed,hazed,hazel,hazes,heady,heals,heaps,heath,heave,hedge,heeds,hefty,heirs,helms,herbs,herds,heron,hewed,hicks,highs,hiked,hikes,hilly,hilts,hinds,hinge,hippy,hitch,hived,hives,hoard,hobos,hocks,hoist,holed,holly,homed,homey,honed,hones,honks,hoods,hoofs,hoops,hoots,horns,hosed,hoses,hotly,hound,hovel,hover,howls,huffs,huffy,hulks,hulls,humid,humps,hunch,hunks,hurls,husks,husky,hutch,hyena,hymns,icier,icing,idled,idles,idols,igloo,impel,inept,inert,infix,inked,inlay,inlet,iotas,irked,irons,isles,itchy,ivies,ivory,jacks,jaded,jades,jails,jambs,jaunt,jawed,jeers,jells,jerks,jerky,jests,jetty,jewel,jibed,jibes,jiffy,jilts,jolts,joyed,juicy,jumbo,jumpy,junks,juror,karat,kayak,keels,keens,khaki,kilns,kilos,kilts,kinks,kinky,kiosk,kited,kites,kitty,kiwis,knack,knead,kneed,kneel,knelt,knits,knobs,knoll,knots,koala,kudos,laced,laces,laded,laden,lades,ladle,lairs,lakes,lambs,lamed,lames,lamps,lance,lanes,lanky,lapel,lapse,lards,larks,larva,latch,latex,lathe,laths,lauds,lawns,leafs,leafy,leaks,leaky,leaps,lease,leash,ledge,leech,leeks,leers,leery,lefts,lemme,leper,levee,lever,liars,licks,liken,lilac,lilts,limbo,limed,limes,limps,linen,lingo,lions,lisps,lithe,liven,livid,llama,loafs,loath,lobes,lofts,lofty,loins,lolls,longs,looms,loons,loony,loots,loped,lopes,lotus,louse,lowed,lowly,lucid,lucks,lulls,lumpy,lunar,lunge,lurch,lured,lures,lurid,lusts,lutes,lyres,maced,maces,macho,madam,madly,maids,maims,malls,malts,mamas,mamma,manes,mange,mango,mangy,manic,manly,manor,maple,mares,maria,marsh,marts,masks,mason,masts,mated,mates,matte,mauls,mauve,maxim,mazes,mealy,meats,medal,melon,melts,memos,meres,meted,metes,mewed,midst,miens,miked,mikes,milks,milky,mills,mimed,mimes,mince,minks,mints,mired,mires,mirth,miser,misty,mites,mitts,moats,mocks,modal,moist,molar,moles,monks,moods,moody,mooed,moors,moose,moots,moped,mopes,morns,mossy,motel,moths,motif,mound,mourn,mousy,mowed,mucus,muddy,muffs,muggy,mulch,mules,mulls,mumps,munch,mural,murky,mused,muses,mushy,musts,musty,muted,mutes,mutts,napes,nappy,nasal,natty,naval,navel,nears,necks,needy,neigh,newts,niche,niece,nifty,nines,ninny,ninth,nippy,nobly,nomad,nooks,noose,norms,nosed,notch,nudes,nudge,nulls,numbs,nutty,nylon,nymph,oared,oases,oasis,oaths,obese,oboes,odder,offed,ogled,ogles,ogres,oiled,okras,olive,omega,omens,onset,oozed,oozes,opals,orals,otter,ounce,ousts,outdo,outed,ovals,ovens,overs,overt,oxide,paced,paces,pacts,paddy,pagan,pails,paled,pales,palls,palms,panda,panes,pangs,pansy,papal,papas,parch,pared,pares,parka,pasta,pasts,pasty,pates,patio,patty,paved,paves,pawed,pawns,peach,peals,pearl,pears,pecan,pecks,peeks,peels,peeps,peeve,pelts,penal,peons,peony,perch,peril,perks,perky,pesky,pests,petal,peter,picky,piers,piety,piked,pikes,piled,pined,pines,pinks,pious,piped,pique,pithy,pivot,pixie,plaid,plank,plaza,plead,pleas,pleat,plied,plies,plods,plops,ploys,pluck,plumb,plume,plump,plums,plush,poach,poise,poked,pokes,pokey,poled,poles,polio,polka,polyp,ponds,pools,poops,poppy,porch,pored,pores,pouch,pouts,prank,prawn,preen,preys,prick,pried,pries,primp,prism,privy,probe,prods,proms,prong,props,prowl,prows,proxy,prune,psalm,pucks,pudgy,puffs,puffy,puked,pukes,pulps,pumas,punks,puppy,puree,purer,purrs,purse,pushy,pussy,putty,pyres,quack,quail,quake,qualm,quark,quart,quash,quays,queer,quell,quill,quilt,quips,quirk,rabbi,racer,radii,rafts,raged,rages,rainy,raked,rakes,rally,ramps,raped,rapes,rared,rares,rasps,ratty,ravel,raven,rawer,rayon,razed,razes,reals,reams,reaps,rears,rebel,rebut,recap,recur,redid,reeds,reefs,reeks,reels,regal,reins,relic,remit,rents,repay,repel,resin,retch,retry,revel,revue,rhino,riced,rices,rider,ridge,rifer,rifts,riled,riles,rinds,rinks,rinse,riots,ripen,riper,riser,rites,rivet,roach,roams,roars,roast,robed,robes,robin,rocky,rodeo,rogue,romps,roofs,rooks,roomy,roost,roped,ropes,roses,rotor,rouge,rouse,rowdy,rowed,ruddy,ruder,ruffs,rugby,rummy,rumps,runes,rungs,runny,runts,ruses,rusts,sades,safes,sagas,sages,salad,sally,salon,salts,salty,salve,sames,sands,sandy,sangs,saris,sassy,satin,saucy,sauna,savvy,sawed,scabs,scald,scalp,scaly,scant,scars,scary,scent,scoff,scold,scoop,scoot,scorn,scour,scout,scowl,scram,scrub,scuff,scums,seams,sears,sedan,seeds,seedy,seeps,seize,semen,serum,sever,sewed,sewer,sexed,shack,shady,shaft,shams,shark,shave,shawl,sheaf,shear,sheen,shied,shies,shins,shire,shirk,shoal,shoos,shore,showy,shred,shrew,shrub,shrug,shuck,shuns,shunt,sicks,sidle,siege,sieve,sifts,sighs,silks,sills,silos,silts,sinew,singe,sinus,sired,siren,sires,sissy,sited,sixes,skate,skein,skews,skids,skied,skies,skimp,skims,skins,skits,skulk,skunk,slabs,slack,slain,slake,slams,slant,slaps,slate,slats,slays,sleds,sleek,sleet,slews,slick,slime,slims,slimy,sling,slink,slits,slobs,slogs,slops,slosh,sloth,slugs,slump,slums,slung,slunk,slurs,slush,sluts,slyly,smack,smear,smelt,smirk,smite,smock,smoky,smuts,snags,snake,snaps,snare,snarl,sneer,snide,snipe,snips,snobs,snoop,snore,snort,snots,snout,snows,snowy,snubs,snuff,snugs,soaks,soaps,soapy,soars,sodas,sofas,soggy,soils,soled,solos,sonic,sooty,sorer,sores,soups,sours,sowed,spade,spank,spans,spark,spars,spasm,spate,spats,spawn,spays,spear,speck,spews,spice,spicy,spied,spine,spins,spire,splat,spook,spoon,spore,spree,sprig,spuds,spunk,spurn,spurs,spurt,squat,squid,stabs,stags,staid,stain,stalk,stank,stave,steak,stern,stews,sting,stink,stint,stoke,stomp,stony,stool,stoop,stork,stout,stove,stows,strap,strew,strum,strut,stubs,studs,stump,stung,stunk,suave,sucks,suede,sulks,sulky,sunup,surer,surfs,surge,surly,swabs,swans,swarm,swats,sways,swell,swift,swigs,swill,swine,swipe,swirl,swish,swoon,swoop,swung,syrup,tabby,taboo,tacit,tacky,tacos,taint,tally,talon,tamed,tames,tango,tangs,taped,tardy,tarry,tarts,tasty,tatty,taunt,tawny,taxed,taxis,teaks,tease,teats,teems,teens,tempo,tenet,tenor,tents,tepee,tepid,thaws,theta,thigh,thins,thong,thorn,throb,thuds,thugs,thump,thyme,tiara,ticks,tidal,tided,tides,tiers,tiffs,tiled,tills,tilts,timid,tinge,tings,tinny,tints,tipsy,toads,togas,toils,tolls,tombs,tomes,tonal,toned,tongs,tonic,tonne,toots,topaz,torch,torso,toted,totem,totes,tours,touts,towed,towel,toxic,toyed,tract,trait,tramp,trawl,trays,treed,treks,trill,trims,trios,trite,troll,trots,trout,truce,trued,truer,trues,trump,tubas,tubed,tucks,tufts,tulip,tummy,tunas,tunic,turfs,tusks,twang,tweak,tweed,tweet,twigs,twine,twirl,udder,ulcer,ultra,uncut,undue,unfit,unman,untie,upend,upped,usher,usurp,valet,vanes,vases,vasts,vault,veers,veils,veins,venom,vents,verge,verve,vests,vexed,vexes,vials,viced,vices,vigil,villa,vines,viola,viper,viral,visas,vised,vises,visor,vista,vivid,vogue,voids,volts,vowed,vying,wafer,wafts,waged,wager,wagon,waifs,wails,waist,waive,waken,waltz,wands,waned,wanes,wanna,wards,warts,wasps,watts,waxed,waxes,weans,weave,wedge,weeds,weedy,weeps,weest,welds,wells,welts,whack,wharf,whats,wheat,whens,whets,whiff,whims,whine,whips,whirl,whisk,wicks,widen,widow,wield,wilds,wilts,wince,winch,windy,wined,winks,wises,wisps,wispy,wolfs,wombs,woody,wooed,woofs,wordy,woven,wowed,wreak,wrens,wrest,wring,writs,wrung,wryer,yacht,yanks,yarns,yawns,yearn,yeast,yells,yelps,yeses,yodel,yoked,yokes,yolks,yowls,zebra,zests,zincs,zoned,zooms".split(","));
 const TARGET = "mines";
@@ -353,6 +427,7 @@ function swap(v){
   const el=$(v); void el.offsetWidth; requestAnimationFrame(()=>el.classList.add("vis"));
   if(v==="home") renderHome();
   if(v==="dodge"){ D.render(false); if(!store("dw-nohelp-dodge")) $("helpDodge").classList.add("show"); }
+  if(v==="archive") A.render();
   if(v==="mindle"){ if(!M.s) M.newGame(); else M.render(); if(!store("dw-nohelp-mindle")) $("helpMindle").classList.add("show"); }
 }
 function dayNumber(){ const n=new Date(); const t=new Date(n.getFullYear(),n.getMonth(),n.getDate()); return Math.max(0, Math.round((t-START)/86400000)); }
@@ -361,22 +436,28 @@ function renderHome(){
   $("homeDate").textContent = n.toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"});
   $("homeNo").textContent = "No. " + (dayNumber()+1);
   const st = D.status();
-  $("goDaily").textContent = st==="done" ? "See Today's Results" : st==="progress" ? "Continue Daily" : "Play Daily";
+  $("goDaily").innerHTML = st.done===3 ? "See Today's Results" : st.started ? "Continue Daily <small>"+st.done+"/3 done</small>" : "Play Daily";
 }
-$("goDaily").onclick=()=>show("dodge");
+$("goDaily").onclick=()=>{ D.today(); show("dodge"); };
+$("goArch").onclick=()=>show("archive");
 $("goMindle").onclick=()=>show("mindle");
-$("goLb").onclick=()=>ON.openBoard();
+$("goLb").onclick=()=>ON.openBoard(dayNumber(), D.firstOpen(dayNumber()));
 $("goEmail").onclick=()=>ON.openEmail();
 
 // ---------- ONLINE: leaderboard + email updates (Google Forms + Sheets) ----------
+const LEVELS = {
+  easy:   { name:"Easy",   hearts:6, rows:8, spot:true },
+  medium: { name:"Medium", hearts:4, rows:7, spot:true },
+  hard:   { name:"Hard",   hearts:3, rows:6, spot:false }
+};
+const LV = ["easy","medium","hard"];
+const fmtDate = (n, opt) => new Date(START.getFullYear(), START.getMonth(), START.getDate()+n).toLocaleDateString(undefined, opt||{month:"long",day:"numeric"});
+const esc = t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
 const ON = (()=>{
-  // Paste links here. See setup steps.
   const CFG = {
-    // Leaderboard form: pre-filled link with answers NAME, PUZZLE, GUESSES, HEARTS, WON
     lbPrefill: "https://docs.google.com/forms/d/e/1FAIpQLScuW6AIADKB4A-Oe7fT6s5UnctLt_0oFuLPD-iIH3P9fYMy4w/viewform?usp=pp_url&entry.2083146080=NAME&entry.510266555=PUZZLE&entry.1799008871=GUESSES&entry.815202580=HEARTS&entry.1461124008=WON",
-    // Leaderboard sheet: File > Share > Publish to web > CSV link
     lbCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTO3iLDX1ACvkn7y41EiYZcBnSRzaUErwuR9YzEjLvGhWegwS6zoaxRIARKBJpU8Uxs6LKhgMiqRcw_/pub?gid=984627515&single=true&output=csv",
-    // Email form: pre-filled link with the answer EMAIL (keep this sheet private!)
     emailPrefill: "https://docs.google.com/forms/d/e/1FAIpQLSdgLorwERYgJ9JO7U_CIiMdJyNax4yWqpLUZUZCSWH3UklJRA/viewform?usp=pp_url&entry.530144869=EMAIL"
   };
   function parsePrefill(url){
@@ -389,7 +470,6 @@ const ON = (()=>{
   }
   const LB=parsePrefill(CFG.lbPrefill), EM=parsePrefill(CFG.emailPrefill);
   const csvOk = CFG.lbCsv && !CFG.lbCsv.startsWith("__");
-  const esc = t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   async function post(form, values){
     const body=new URLSearchParams();
     for(const k in values){ const id=form.map[k]; if(id) body.append(id, values[k]); }
@@ -407,43 +487,62 @@ const ON = (()=>{
   const cleanName = n => String(n||"").replace(/\s+/g," ").trim().slice(0,24);
   const ANIMALS=["Otter","Panda","Fox","Koala","Penguin","Owl","Hedgehog","Llama","Sloth","Narwhal","Axolotl","Capybara","Raccoon","Lynx","Moose","Puffin","Walrus","Gecko","Bison","Falcon"];
   function anon(){ let a=store("dw-anon"); if(!a){ a="Anonymous "+ANIMALS[Math.floor(Math.random()*ANIMALS.length)]; store("dw-anon",a); } return a; }
+  const pkey = (num, lv) => num+"-"+lv;
+  const postedKey = S => "dw-posted-"+pkey(S.num,S.lv);
+  const posted = S => store(postedKey(S)) || (S.lv==="hard" ? store("dw-posted-"+S.num) : null);
 
-  // submit today's result
   async function submitScore(S, name){
     if(!LB) throw new Error("off");
-    await post(LB,{ name, puzzle:String(S.num), guesses:String(S.won?S.guesses.length:7), hearts:String(S.hearts), won:S.won?"1":"0" });
+    const L=LEVELS[S.lv];
+    await post(LB,{ name, puzzle:pkey(S.num,S.lv), guesses:String(S.won?S.guesses.length:L.rows+1), hearts:String(S.hearts), won:S.won?"1":"0" });
   }
-  async function loadBoard(num){
+  // all leaderboard rows, cached for a minute
+  let cache=null, cacheAt=0;
+  async function loadAll(){
+    if(cache && Date.now()-cacheAt<60000) return cache;
     const r=await fetch(CFG.lbCsv+(CFG.lbCsv.includes("?")?"&":"?")+"t="+Date.now());
-    const rows=parseCSV(await r.text()); if(!rows.length) return [];
-    const head=rows[0].map(h=>h.toLowerCase());
-    const col=k=>head.findIndex(h=>h.includes(k));
-    const iN=col("name"), iP=col("puzzle"), iG=col("guess"), iH=col("heart"), iW=col("won"), iT=col("time");
-    const seen=new Set(), out=[];
-    rows.slice(1).forEach((r,idx)=>{
-      if(String(r[iP]).trim()!==String(num)) return;
-      const name=cleanName(r[iN]||""); if(!name) return;
-      const key=name.toLowerCase(); if(seen.has(key)) return; seen.add(key);
-      out.push({name, g:+r[iG]||7, h:+r[iH]||0, w:String(r[iW]).trim()==="1", order:idx});
-    });
-    out.sort((a,b)=> (b.w-a.w) || (a.g-b.g) || (b.h-a.h) || (a.order-b.order));
-    return out;
+    const rows=parseCSV(await r.text()); const out={};
+    if(rows.length){
+      const head=rows[0].map(h=>h.toLowerCase()); const col=k=>head.findIndex(h=>h.includes(k));
+      const iN=col("name"), iP=col("puzzle"), iG=col("guess"), iH=col("heart"), iW=col("won");
+      rows.slice(1).forEach((r,idx)=>{
+        let p=String(r[iP]||"").trim().toLowerCase(); if(!p) return;
+        if(!p.includes("-")) p=p+"-hard";
+        const name=cleanName(r[iN]); if(!name) return;
+        (out[p]=out[p]||[]).push({name, g:+r[iG]||99, h:+r[iH]||0, w:String(r[iW]).trim()==="1", order:idx});
+      });
+      for(const k in out){
+        const seen=new Set();
+        out[k]=out[k].filter(p=>{ const key=p.name.toLowerCase(); if(seen.has(key)) return false; seen.add(key); return true; })
+          .sort((a,b)=>(b.w-a.w)||(a.g-b.g)||(b.h-a.h)||(a.order-b.order));
+      }
+    }
+    cache=out; cacheAt=Date.now(); return out;
   }
+  async function board(num, lv){ if(!csvOk) return null; const all=await loadAll(); return all[pkey(num,lv)]||[]; }
 
   // ----- UI -----
-  function boardHTML(list, me){
-    if(!list.length) return '<p class="muted center">No one on today\'s board yet. Be the first!</p>';
-    return '<div class="lb">'+list.slice(0,25).map((p,i)=>'<div class="lbrow'+(me&&p.name.toLowerCase()===me.toLowerCase()?" me":"")+'"><span class="rk">'+(i+1)+'</span><span class="nm">'+esc(p.name)+'</span><span class="sc">'+(p.w?p.g+"/6":"X/6")+'</span><span class="hs">'+"♥".repeat(p.h)+'<i>'+"♥".repeat(3-p.h)+'</i></span></div>').join("")+'</div>';
+  const MEDAL=["gold","silver","bronze"];
+  function rowsHTML(list, lv, me, limit){
+    const L=LEVELS[lv];
+    if(!list.length) return '<div class="lbempty">No scores yet. Be the first!</div>';
+    return '<div class="lb">'+list.slice(0,limit||25).map((p,i)=>'<div class="lbrow'+(me&&p.name.toLowerCase()===me.toLowerCase()?" me":"")+'"><span class="rk '+(MEDAL[i]||"")+'">'+(i+1)+'</span><span class="nm">'+esc(p.name)+'</span><span class="sc">'+(p.w?p.g+"/"+L.rows:"X/"+L.rows)+'</span><span class="hs">'+"♥".repeat(Math.min(p.h,L.hearts))+'<i>'+"♥".repeat(Math.max(0,L.hearts-p.h))+'</i></span></div>').join("")+'</div>';
   }
-  async function openBoard(){
-    const num=dayNumber()+1;
-    let h='<button class="x" id="endX" aria-label="Close">'+XSVG+'</button><h2 class="center">Leaderboard</h2><p class="center muted" style="margin-top:0">Daily puzzle #'+num+'</p><div id="lbBody"><p class="center muted">Loading…</p></div>';
-    h+='<button class="btn alt" id="lbClose">Close</button>';
+  function tabsHTML(active, id){
+    return '<div class="seg" id="'+id+'">'+LV.map(l=>'<button data-lv="'+l+'" class="'+(l===active?"on":"")+'">'+LEVELS[l].name+'</button>').join("")+'</div>';
+  }
+  async function openBoard(n, lv, back){
+    if(n===undefined) n=dayNumber();
+    lv=lv||"easy";
+    let h='<button class="x" id="endX" aria-label="Close">'+XSVG+'</button><h2 class="center">Leaderboard</h2><p class="center muted" style="margin-top:0">Puzzle #'+(n+1)+' · '+fmtDate(n)+'</p>';
+    h+=tabsHTML(lv,"lbTabs")+'<div id="lbBody"><div class="lbempty">Loading…</div></div>';
+    h+='<button class="btn alt" id="lbClose">'+(back?"Back":"Close")+'</button>';
     $("endModal").innerHTML=h; $("endOv").classList.add("show");
-    $("endX").onclick=closeEnd; $("lbClose").onclick=closeEnd;
-    if(!csvOk){ $("lbBody").innerHTML='<p class="center muted">The leaderboard isn\'t connected yet.</p>'; return; }
-    try{ const list=await loadBoard(num); if($("lbBody")) $("lbBody").innerHTML=boardHTML(list, store("dw-name")); }
-    catch(e){ if($("lbBody")) $("lbBody").innerHTML='<p class="center muted">Couldn\'t load the leaderboard. Try again later.</p>'; }
+    $("endX").onclick=closeEnd; $("lbClose").onclick=back||closeEnd;
+    $("lbTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>openBoard(n,b.dataset.lv,back));
+    if(!csvOk){ $("lbBody").innerHTML='<div class="lbempty">The leaderboard isn\'t connected yet.</div>'; return; }
+    try{ const list=await board(n+1,lv); if($("lbBody")) $("lbBody").innerHTML=rowsHTML(list,lv,store("dw-name")||store("dw-anon")); }
+    catch(e){ if($("lbBody")) $("lbBody").innerHTML='<div class="lbempty">Couldn\'t load the leaderboard. Try again later.</div>'; }
   }
   function openEmail(){
     let h='<button class="x" id="endX" aria-label="Close">'+XSVG+'</button><h2>Get updates</h2>';
@@ -465,20 +564,21 @@ const ON = (()=>{
     $("emGo").onclick=go;
     $("emIn").addEventListener("keydown",e=>{ e.stopPropagation(); $("emErr").textContent=""; if(e.key==="Enter") go(); });
   }
-  // block inside the daily results modal
+  const isToday = S => S.day===dayNumber();
   function resultBlock(S){
-    const posted=store("dw-posted-"+S.num);
-    if(posted) return '<div class="lbjoin"><p class="muted center" style="margin:0">You\'re on today\'s leaderboard as <b style="color:var(--ink)">'+esc(posted)+'</b>.</p><button class="btn alt" id="seeLb">See leaderboard</button></div>';
-    return '<div class="lbjoin"><p class="muted center" style="margin:0">You\'re not on today\'s leaderboard yet.</p><button class="btn" id="postAgain">Post my score</button><button class="linkbtn" id="seeLb" style="display:block;margin:10px auto 0">See leaderboard</button></div>';
+    if(!isToday(S)) return '<div class="lbjoin"><p class="muted center" style="margin:0">Archive puzzles don\'t count for the leaderboard.</p><button class="btn alt" id="seeLb">See this day\'s leaderboard</button></div>';
+    const p=posted(S);
+    if(p) return '<div class="lbjoin"><p class="muted center" style="margin:0">You\'re on the '+LEVELS[S.lv].name+' leaderboard as <b style="color:var(--ink)">'+esc(p)+'</b>.</p><button class="btn alt" id="seeLb">See leaderboard</button></div>';
+    return '<div class="lbjoin"><p class="muted center" style="margin:0">You\'re not on the '+LEVELS[S.lv].name+' leaderboard yet.</p><button class="btn" id="postAgain">Post my score</button><button class="linkbtn" id="seeLb" style="display:block;margin:10px auto 0">See leaderboard</button></div>';
   }
   function wireResult(S, rerender){
-    if($("seeLb")) $("seeLb").onclick=openBoard;
+    if($("seeLb")) $("seeLb").onclick=()=>openBoard(S.day,S.lv,rerender);
     if($("postAgain")) $("postAgain").onclick=()=>prompt(S, rerender);
   }
-  const needsPrompt = S => !store("dw-posted-"+S.num) && !store("dw-skip-"+S.num);
-  // pop-up asking for a nickname, shown when the puzzle ends
+  const needsPrompt = S => isToday(S) && !posted(S) && !store("dw-skip-"+pkey(S.num,S.lv));
   function prompt(S, after){
-    const sc = S.won ? "You cracked it in "+S.guesses.length+"/6" : "Good try today";
+    const L=LEVELS[S.lv];
+    const sc = S.won ? "You cracked "+L.name+" in "+S.guesses.length+"/"+L.rows : "Good try on "+L.name;
     let h='<div class="center"><div class="trophy">'+(S.won?"🏆":"💣")+'</div><h2>Join the leaderboard</h2><p class="muted" style="margin-top:0">'+sc+'. Post your score to see how you rank today.</p></div>';
     h+='<input class="field" id="nmIn" maxlength="20" autocomplete="nickname" placeholder="Nickname (optional)" value="'+esc(store("dw-name")||"")+'" aria-label="Nickname">';
     h+='<div class="muted center" style="font-size:12px;margin-top:6px">Leave it blank to show up as '+esc(anon())+'.</div><div class="err" id="nmErr"></div>';
@@ -488,53 +588,73 @@ const ON = (()=>{
       const typed=cleanName($("nmIn").value); const n=typed||anon();
       if(!LB){ $("nmErr").textContent="The leaderboard isn't connected yet."; return; }
       $("nmGo").disabled=true; $("nmGo").textContent="Posting…";
-      try{ await submitScore(S,n); store("dw-name",typed); store("dw-posted-"+S.num,n); toast("Posted to the leaderboard"); after(); }
+      try{ await submitScore(S,n); store("dw-name",typed); store(postedKey(S),n); cache=null; toast("Posted to the leaderboard"); after(); }
       catch(e){ $("nmGo").disabled=false; $("nmGo").textContent="Post my score"; $("nmErr").textContent="Couldn't post your score. Try again."; }
     };
     $("nmGo").onclick=go;
-    $("nmSkip").onclick=()=>{ store("dw-skip-"+S.num,true); after(); };
+    $("nmSkip").onclick=()=>{ store("dw-skip-"+pkey(S.num,S.lv),true); after(); };
     $("nmIn").addEventListener("keydown",e=>{ e.stopPropagation(); $("nmErr").textContent=""; if(e.key==="Enter") go(); });
   }
-  return { openBoard, openEmail, resultBlock, wireResult, prompt, needsPrompt };
+  return { openBoard, openEmail, resultBlock, wireResult, prompt, needsPrompt, board, rowsHTML, csvOk:()=>csvOk };
 })();
 
-// ---------- DODGEWORD (daily) ----------
+// ---------- DODGEWORD (daily, 3 levels) ----------
 const D = (()=>{
-  const ROWS = 6;
-  let S, input="", justLost=false;
-  function load(){
-    const n=dayNumber(), answer=ANSWERS[n % ANSWERS.length];
-    const saved=store("dodgeword2-day-"+n);
-    S = (saved && saved.answer===answer) ? saved : {answer, num:n+1, day:n, guesses:[], hearts:MAX_HEARTS, over:false, won:false};
+  let S=null, cur=null, input="", justLost=false;
+  function answerFor(n, lv){
+    const hard=ANSWERS[n % ANSWERS.length];
+    if(lv==="hard") return hard;
+    const EL=EASY.length;
+    let i=(2*n) % EL; let easy=EASY[i]; while(easy===hard) { i=(i+2)%EL; easy=EASY[i]; }
+    if(lv==="easy") return easy;
+    let j=(2*n+1) % EL; let med=EASY[j]; while(med===hard||med===easy){ j=(j+2)%EL; med=EASY[j]; }
+    return med;
   }
-  const save=()=>store("dodgeword2-day-"+S.day, S);
-  const mines=()=>new Set(S.answer);
-  function safeLetters(){ const m=mines(), s=new Set(); S.guesses.forEach(g=>[...g].forEach(c=>{ if(!m.has(c)) s.add(c); })); return s; }
-  function foundMines(){ const m=mines(), s=new Set(); S.guesses.forEach(g=>[...g].forEach(c=>{ if(m.has(c)) s.add(c); })); return s; }
+  const keyFor=(n,lv)=> lv==="hard" ? "dodgeword2-day-"+n : "dodgeword2-day-"+n+"-"+lv;
+  function stateFor(n, lv){
+    const answer=answerFor(n,lv), saved=store(keyFor(n,lv));
+    if(saved && saved.answer===answer){ saved.lv=lv; saved.day=n; saved.num=n+1; return saved; }
+    return {answer, num:n+1, day:n, lv, guesses:[], hearts:LEVELS[lv].hearts, over:false, won:false};
+  }
+  const save=()=>store(keyFor(S.day,S.lv), S);
+  function pat(secret, g, spot){ let p=""; for(let i=0;i<5;i++){ const c=g[i]; p+= !secret.includes(c) ? "S" : (spot && secret[i]===c ? "G" : "M"); } return p; }
+  const P=()=>LEVELS[S.lv];
+  function safeLetters(){ const s=new Set(); S.guesses.forEach(g=>[...g].forEach(c=>{ if(!S.answer.includes(c)) s.add(c); })); return s; }
+  function foundMines(){ const s=new Set(); S.guesses.forEach(g=>[...g].forEach(c=>{ if(S.answer.includes(c)) s.add(c); })); return s; }
   function possible(){
-    const safe=safeLetters(), fm=[...foundMines()];
-    return ANSWERS.filter(w=>!S.guesses.includes(w) && fm.every(c=>w.includes(c)) && ![...w].some(c=>safe.has(c))).length;
+    const sp=P().spot, pats=S.guesses.map(g=>pat(S.answer,g,sp));
+    return ANSWERS.filter(w=>!S.guesses.includes(w) && S.guesses.every((g,i)=>pat(w,g,sp)===pats[i])).length;
   }
+  function statusOf(n, lv){ const st=stateFor(n,lv); return st.over ? (st.won?"won":"lost") : st.guesses.length ? "progress" : "new"; }
+  function firstOpen(n){ return LV.find(l=>!stateFor(n,l).over) || "easy"; }
 
+  function renderTabs(){
+    $("lvTabs").innerHTML=LV.map(l=>{ const s=statusOf(S.day,l);
+      const ic = s==="won"?'<i class="dot won"></i>':s==="lost"?'<i class="dot lost"></i>':s==="progress"?'<i class="dot prog"></i>':'';
+      return '<button data-lv="'+l+'" class="'+(l===S.lv?"on":"")+'">'+LEVELS[l].name+ic+'</button>'; }).join("");
+    $("lvTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{ if(b.dataset.lv!==S.lv) open(S.day,b.dataset.lv); });
+  }
   function renderStatus(){
-    let h=""; for(let i=0;i<MAX_HEARTS;i++){ const lost=i>=S.hearts, brk=lost&&i===S.hearts&&justLost;
+    let h=""; for(let i=0;i<P().hearts;i++){ const lost=i>=S.hearts, brk=lost&&i===S.hearts&&justLost;
       h+='<svg class="heart'+(lost?' lost':'')+(brk?' breaking':'')+'" viewBox="0 0 24 24">'+HEART_P+'</svg>'; }
-    justLost=false; $("hearts").innerHTML=h;
+    justLost=false; $("hearts").innerHTML=h; $("hearts").classList.toggle("many", P().hearts>4);
     const pn = S.won ? 1 : possible(); $("possN").textContent = pn; $("possL").innerHTML = "possible<br>word"+(pn===1?"":"s");
-    $("dSub").textContent="Daily puzzle #"+S.num;
-    if(S.over){ const b=document.createElement("button"); b.className="linkbtn"; b.textContent="· See results"; b.onclick=showEnd; $("dSub").appendChild(b); }
+    const today=S.day===dayNumber();
+    $("dSub").innerHTML='Puzzle #'+S.num+' · '+fmtDate(S.day)+(today?'':' <span class="arch">Archive</span>');
+    $("dInfo").textContent=P().hearts+" hearts · "+P().rows+" guesses"+(P().spot?" · gold = right spot":"");
+    if(!today){ const b=document.createElement("button"); b.className="linkbtn"; b.textContent="Back to today"; b.onclick=()=>open(dayNumber(), firstOpen(dayNumber())); $("dSub").appendChild(b); }
   }
   function renderBoard(anim){
     const bd=$("dBoard"); bd.innerHTML="";
-    const m=mines();
-    for(let r=0;r<ROWS;r++){
+    const L=P(); bd.style.setProperty("--sz", L.rows>=8?"44px":L.rows===7?"48px":"52px");
+    for(let r=0;r<L.rows;r++){
       const g=S.guesses[r];
       const row=document.createElement("div"); row.className="row";
       if(g){
         const last=anim&&r===S.guesses.length-1;
-        const win=g===S.answer, hit=!win&&[...g].some(c=>m.has(c));
+        const win=g===S.answer, p=pat(S.answer,g,L.spot), hit=!win&&/[MG]/.test(p);
         if(last&&hit) row.classList.add("boom");
-        row.innerHTML=[...g].map((c,j)=>'<div class="tile '+(win?"win":m.has(c)?"mine":"safe")+(last?' flip" style="animation-delay:'+(j*90)+'ms':'')+'">'+c+'</div>').join("");
+        row.innerHTML=[...g].map((c,j)=>'<div class="tile '+(win?"win":p[j]==="S"?"safe":p[j]==="G"?"spot":"mine")+(last?' flip" style="animation-delay:'+(j*90)+'ms':'')+'">'+c+'</div>').join("");
       } else if(r===S.guesses.length && !S.over){
         row.id="dCur";
         for(let i=0;i<5;i++) row.innerHTML+='<div class="tile'+(input[i]?" filled":"")+'">'+(input[i]||"")+'</div>';
@@ -545,19 +665,21 @@ const D = (()=>{
       bd.appendChild(row);
     }
     if(S.over){
+      const nxt = LV.find(l=>!stateFor(S.day,l).over);
       const msg={won:"You cracked it!",out:"Out of hearts",turns:"Out of guesses"}[S.reason]||"Round over";
-      const sub=S.won?"Come back tomorrow for a new puzzle.":"Today's puzzle is over. Come back tomorrow for a new one.";
+      const sub= nxt ? "Try "+LEVELS[nxt].name+" next. It has a different word." : (S.day===dayNumber()?"You've done all 3 levels today. Come back tomorrow!":"You've done all 3 levels for this day.");
       const ban=document.createElement("div"); ban.className="overban"+(S.won?" won":"");
-      ban.innerHTML='<b>'+msg+'</b><span>'+sub+'</span><button class="btn" id="banBtn">'+(S.won?"See results":"See the answer")+'</button>';
-      bd.appendChild(ban); $("banBtn").onclick=showEnd;
+      ban.innerHTML='<b>'+msg+'</b><span>'+sub+'</span><div class="banbtns">'+(nxt?'<button class="btn" id="banNext">Play '+LEVELS[nxt].name+'</button>':'')+'<button class="btn '+(nxt?"alt":"")+'" id="banBtn">'+(S.won?"See results":"See the answer")+'</button></div>';
+      bd.appendChild(ban); $("banBtn").onclick=showEnd; if(nxt) $("banNext").onclick=()=>open(S.day,nxt);
     }
+    bd.scrollTop = S.over ? bd.scrollHeight : 0;
   }
   function renderKb(){ const u=safeLetters(), f=foundMines(); buildKb($("dKb"), key, c=>f.has(c)?"mine":u.has(c)?"used":""); $("dKb").classList.toggle("done", S.over); }
-  function render(anim){ renderStatus(); renderBoard(anim); renderKb(); }
+  function render(anim){ renderTabs(); renderStatus(); renderBoard(anim); renderKb(); }
   function shake(){ const c=$("dCur"); if(c){ c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); } }
 
   function key(k){
-    if(S.over){ toast("Today's puzzle is over"); return; }
+    if(S.over){ toast("This level is over"); return; }
     if(k==="back"){ input=input.slice(0,-1); renderBoard(false); return; }
     if(k==="enter"){ submit(); return; }
     if(input.length>=5) return;
@@ -567,31 +689,31 @@ const D = (()=>{
     if(input.length<5){ toast("Not enough letters"); shake(); return; }
     if(!VALID.has(input)){ toast("Not in word list"); shake(); return; }
     if(S.guesses.includes(input)){ toast("Already tried that"); shake(); return; }
-    const m=mines(), before=foundMines(), g=input;
+    const before=foundMines(), g=input, L=P();
     S.guesses.push(g); input="";
     let reason=null;
     if(g===S.answer){ S.won=true; reason="won"; }
     else {
-      const newMines=[...new Set(g)].filter(c=>m.has(c)&&!before.has(c));
+      const newMines=[...new Set(g)].filter(c=>S.answer.includes(c)&&!before.has(c));
       if(newMines.length){ S.hearts--; justLost=true;
         setTimeout(()=>toast("Boom · "+newMines.map(c=>c.toUpperCase()).join(", ")+(newMines.length>1?" are mines":" is a mine")),600);
       } else {
-        const safe=[...new Set(g)].filter(c=>!m.has(c)).length;
-        setTimeout(()=>toast(safe ? "Safe · "+safe+" letter"+(safe>1?"s":"")+" ruled out" : "Safe"),600);
+        const safe=[...new Set(g)].filter(c=>!S.answer.includes(c)).length;
+        setTimeout(()=>toast(safe ? "Safe · "+safe+" letter"+(safe>1?"s":"")+" ruled out" : "No new mines"),600);
       }
-      if(S.hearts<=0) reason="out"; else if(S.guesses.length>=ROWS) reason="turns";
+      if(S.hearts<=0) reason="out"; else if(S.guesses.length>=L.rows) reason="turns";
     }
     if(reason){ S.over=true; S.reason=reason; }
     save(); render(true);
     if(reason) setTimeout(showEnd, reason==="won"?1100:1300);
   }
-  function grid(){
-    const m=mines();
-    return S.guesses.map(g=> g===S.answer ? "🟨🟨🟨🟨🟨" : [...g].map(c=>m.has(c)?"🟥":"🟩").join("")).join("\n");
+  function grid(st){
+    const sp=LEVELS[st.lv].spot;
+    return st.guesses.map(g=> g===st.answer ? "🟨🟨🟨🟨🟨" : [...pat(st.answer,g,sp)].map(c=>c==="S"?"🟩":c==="G"?"🟨":"🟥").join("")).join("\n");
   }
   function shareText(){
-    let h=""; for(let i=0;i<MAX_HEARTS;i++) h+= i<S.hearts?"❤️":"🤍";
-    return "Dodgeword #"+S.num+" "+(S.won?S.guesses.length:"X")+"/6 "+h+"\n\n"+grid()+"\n\nPlay at "+PLAY_URL;
+    const L=P(); let h=""; for(let i=0;i<L.hearts;i++) h+= i<S.hearts?"❤️":"🤍";
+    return "Dodgeword #"+S.num+" · "+L.name+" "+(S.won?S.guesses.length:"X")+"/"+L.rows+"\n"+h+"\n\n"+grid(S)+"\n\nPlay at "+PLAY_URL;
   }
   let timer=null;
   function countdown(){
@@ -601,28 +723,107 @@ const D = (()=>{
   }
   function showEnd(){ if(ON.needsPrompt(S)) ON.prompt(S, showResults); else showResults(); }
   function showResults(){
-    const titles={won:["Cracked it!","Brilliant!","Nice work!"][Math.min(2,MAX_HEARTS-S.hearts)],out:"Out of hearts",turns:"Out of guesses"};
-    let h='<button class="x" id="endX" aria-label="Close">'+XSVG+'</button><h2 class="center">'+(titles[S.reason]||"Round over")+'</h2>';
-    h+='<div class="stats"><div class="stat"><div class="n">'+(S.won?S.guesses.length:"X")+'</div><div class="l">Guesses<br>of 6</div></div><div class="stat"><div class="n">'+S.hearts+'</div><div class="l">Hearts<br>left</div></div><div class="stat"><div class="n">'+foundMines().size+'</div><div class="l">Mines<br>found</div></div></div>';
+    const L=P(), lostH=L.hearts-S.hearts;
+    const titles={won: lostH===0?"Flawless!":lostH===1?"Brilliant!":"Cracked it!", out:"Out of hearts", turns:"Out of guesses"};
+    const nxt = LV.find(l=>!stateFor(S.day,l).over);
+    let h='<button class="x" id="endX" aria-label="Close">'+XSVG+'</button><div class="center"><span class="lvpill '+S.lv+'">'+L.name+'</span></div><h2 class="center">'+(titles[S.reason]||"Round over")+'</h2>';
+    h+='<div class="stats"><div class="stat"><div class="n">'+(S.won?S.guesses.length:"X")+'</div><div class="l">Guesses<br>of '+L.rows+'</div></div><div class="stat"><div class="n">'+S.hearts+'</div><div class="l">Hearts<br>left</div></div><div class="stat"><div class="n">'+foundMines().size+'</div><div class="l">Mines<br>found</div></div></div>';
     h+='<div class="crack"><div class="cap">'+(S.won?"The secret word":"The secret word was")+'</div><div class="answer">'+tiles(S.answer,S.won?"win":"mine")+'</div></div>';
-    h+='<div class="sharebox">'+shareText()+'</div>';
+    h+='<div class="sharebox">'+esc(shareText())+'</div>';
     h+='<button class="btn safe" id="shareBtn">Share</button>';
+    if(nxt) h+='<button class="btn" id="nextLv">Play '+LEVELS[nxt].name+'</button>';
     h+=ON.resultBlock(S);
-    h+='<div class="next">Next Dodgeword in<b id="nextIn">--:--:--</b></div>';
-    h+='<button class="btn gold" id="toMindle">Play Unlimited Mindle</button>';
+    if(S.day===dayNumber()) h+='<div class="next">Next Dodgeword in<b id="nextIn">--:--:--</b></div>';
+    h+='<button class="btn gold" id="toArch">Archive</button>';
     $("endModal").innerHTML=h; $("endOv").classList.add("show");
     $("endX").onclick=closeEnd;
     $("shareBtn").onclick=async()=>{ try{ await navigator.clipboard.writeText(shareText()); toast("Copied results to clipboard"); }catch(e){ toast("Couldn't copy"); } };
-    $("toMindle").onclick=()=>show("mindle");
+    if(nxt) $("nextLv").onclick=()=>{ closeEnd(); open(S.day,nxt); };
+    $("toArch").onclick=()=>show("archive");
     ON.wireResult(S, showResults);
     clearInterval(timer); countdown(); timer=setInterval(countdown,1000);
   }
-  function refresh(){ if(!S || S.day!==dayNumber()){ load(); input=""; } }
-  load();
-  return { render:(a)=>{ refresh(); render(a); }, key, isOver:()=>S.over,
-    status:()=>{ refresh(); return S.over ? "done" : S.guesses.length ? "progress" : "new"; } };
+  function open(n, lv){
+    cur={n,lv}; S=stateFor(n,lv); input="";
+    if(view!=="dodge") show("dodge"); else render(false);
+  }
+  function ensure(){
+    const t=dayNumber();
+    if(!cur || (cur.today && cur.n!==t)) cur={n:t, lv:firstOpen(t), today:true};
+    if(!S || S.day!==cur.n || S.lv!==cur.lv){ S=stateFor(cur.n,cur.lv); input=""; }
+  }
+  return {
+    render:(a)=>{ ensure(); render(a); },
+    key, open, stateFor, statusOf, firstOpen, grid,
+    today:()=>{ cur=null; },
+    status:()=>{ const t=dayNumber(), s=LV.map(l=>statusOf(t,l)); const done=s.filter(x=>x==="won"||x==="lost").length;
+      return {done, started:s.some(x=>x!=="new")}; }
+  };
 })();
 
+// ---------- ARCHIVE ----------
+const A = (()=>{
+  function render(){
+    const t=dayNumber(), el=$("archBody");
+    let played=0, won=0, streak=0;
+    for(let n=0;n<=t;n++) LV.forEach(l=>{ const s=D.statusOf(n,l); if(s==="won"||s==="lost") played++; if(s==="won") won++; });
+    for(let n=t;n>=0;n--){ if(LV.some(l=>D.statusOf(n,l)==="won")) streak++; else if(n<t) break; }
+    let h='<div class="astats"><div><b>'+played+'</b><span>Played</span></div><div><b>'+(played?Math.round(won/played*100):0)+'%</b><span>Win rate</span></div><div><b>'+streak+'</b><span>Day streak</span></div></div>';
+    h+='<div class="legend"><span><i class="dot won"></i>Cracked</span><span><i class="dot lost"></i>Missed</span><span><i class="dot prog"></i>Started</span><span><i class="dot"></i>Not played</span></div>';
+    // months from newest to oldest
+    const first=new Date(START.getFullYear(), START.getMonth(), 1);
+    const lastDay=new Date(START.getFullYear(), START.getMonth(), START.getDate()+t);
+    let m=new Date(lastDay.getFullYear(), lastDay.getMonth(), 1);
+    while(m>=first){
+      const y=m.getFullYear(), mo=m.getMonth(), days=new Date(y,mo+1,0).getDate(), lead=m.getDay();
+      h+='<div class="month"><div class="mtitle">'+m.toLocaleDateString(undefined,{month:"long",year:"numeric"})+'</div><div class="cal">';
+      h+=["S","M","T","W","T","F","S"].map(d=>'<div class="wd">'+d+'</div>').join("");
+      for(let i=0;i<lead;i++) h+='<div></div>';
+      for(let d=1; d<=days; d++){
+        const n=Math.round((new Date(y,mo,d)-new Date(START.getFullYear(),START.getMonth(),START.getDate()))/86400000);
+        if(n<0||n>t){ h+='<div class="day off"><span>'+d+'</span></div>'; continue; }
+        const dots=LV.map(l=>{ const s=D.statusOf(n,l); return '<i class="dot '+(s==="won"?"won":s==="lost"?"lost":s==="progress"?"prog":"")+'"></i>'; }).join("");
+        h+='<button class="day'+(n===t?" today":"")+'" data-n="'+n+'"><span>'+d+'</span><em>'+dots+'</em></button>';
+      }
+      h+='</div></div>';
+      m=new Date(y, mo-1, 1);
+    }
+    el.innerHTML=h;
+    el.querySelectorAll("button.day").forEach(b=>b.onclick=()=>openDay(+b.dataset.n));
+  }
+  function mini(st){
+    if(!st.guesses.length) return '<div class="mini empty">Not played yet</div>';
+    const sp=LEVELS[st.lv].spot;
+    return '<div class="mini">'+st.guesses.map(g=>'<div>'+(g===st.answer?"WWWWW":pat5(st.answer,g,sp)).split("").map(c=>'<i class="'+(c==="S"?"s":c==="G"||c==="W"?"g":"m")+'"></i>').join("")+'</div>').join("")+'</div>';
+  }
+  function pat5(secret,g,spot){ let p=""; for(let i=0;i<5;i++){ const c=g[i]; p+= !secret.includes(c)?"S":(spot&&secret[i]===c?"G":"M"); } return p; }
+  async function openDay(n){
+    const t=dayNumber();
+    let h='<button class="x" id="endX" aria-label="Close">'+XSVG+'</button><h2 class="center">'+fmtDate(n,{weekday:"long",month:"long",day:"numeric"})+'</h2><p class="center muted" style="margin-top:0">Puzzle #'+(n+1)+(n===t?" · Today":"")+'</p>';
+    LV.forEach(l=>{
+      const st=D.stateFor(n,l), L=LEVELS[l];
+      const label = st.over ? (st.won ? "Cracked in "+st.guesses.length+"/"+L.rows : "Missed") : st.guesses.length ? "In progress" : "";
+      const btn = st.over ? "Review" : st.guesses.length ? "Continue" : "Play";
+      h+='<div class="lvcard"><div class="lvtop"><span class="lvpill '+l+'">'+L.name+'</span><span class="lvres">'+label+'</span><button class="btn small" data-play="'+l+'">'+btn+'</button></div>';
+      h+='<div class="lvmid">'+mini(st)+'<div class="top3" id="top-'+l+'"><div class="t3h">Top players</div><div class="t3b">'+(ON.csvOk()?"Loading…":"Not connected")+'</div></div></div>';
+      h+='<button class="linkbtn full" data-lb="'+l+'">Full leaderboard</button></div>';
+    });
+    h+='<button class="btn alt" id="dayClose">Back to calendar</button>';
+    $("endModal").innerHTML=h; $("endOv").classList.add("show");
+    $("endX").onclick=closeEnd; $("dayClose").onclick=closeEnd;
+    $("endModal").querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>{ closeEnd(); D.open(n,b.dataset.play); });
+    $("endModal").querySelectorAll("[data-lb]").forEach(b=>b.onclick=()=>ON.openBoard(n,b.dataset.lb,()=>openDay(n)));
+    if(!ON.csvOk()) return;
+    for(const l of LV){
+      try{ const list=await ON.board(n+1,l); const el=document.querySelector("#top-"+l+" .t3b"); if(!el) return;
+        el.innerHTML = list.length ? list.slice(0,3).map((p,i)=>'<div class="t3r"><span class="rk '+["gold","silver","bronze"][i]+'">'+(i+1)+'</span><span class="nm">'+esc(p.name)+'</span><b>'+(p.w?p.g:"X")+'/'+LEVELS[l].rows+'</b></div>').join("") : '<span class="muted" style="font-size:12px">No scores yet</span>';
+      }catch(e){ const el=document.querySelector("#top-"+l+" .t3b"); if(el) el.textContent="Couldn't load"; }
+    }
+  }
+  return { render, openDay };
+})();
+
+window.DW={D,A,ON};
 // ---------- MINDLE (unlimited word ladder) ----------
 const M = (()=>{
   // distance of every word to MINES
