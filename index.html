@@ -200,6 +200,8 @@ header h2{font-family:var(--serif);font-weight:900;font-size:28px;margin:0;text-
 .crack input:focus{border-color:var(--filled)}
 .sharebox{white-space:pre-wrap;font-size:14px;text-align:center;color:var(--muted);margin-top:14px;line-height:1.6}
 .muted{color:var(--muted);font-size:14px}
+.nohelp{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:13px;color:var(--muted);font-weight:600;cursor:pointer}
+.nohelp input{width:16px;height:16px;accent-color:var(--ink);margin:0}
 .next{text-align:center;margin-top:14px;font-size:13px;color:var(--muted);font-weight:600}
 .next b{display:block;font-size:26px;color:var(--ink);font-weight:700;letter-spacing:1px}
 .ladder{display:flex;flex-direction:column;gap:4px;align-items:center;margin:14px 0 4px}
@@ -223,6 +225,7 @@ header h2{font-family:var(--serif);font-weight:900;font-size:28px;margin:0;text-
   <hr>
   <p style="margin:0">Clear as many of the 21 safe letters as you can before your 3 hearts run out. Then use the mines you found to crack the secret word. A new puzzle comes out every day.</p>
   <button class="btn" data-close style="margin-top:18px">Play</button>
+  <label class="nohelp"><input type="checkbox" data-nohelp="dodge"> Don't show instructions again</label>
 </div></div>
 
 <div class="overlay" id="helpMindle"><div class="modal">
@@ -245,6 +248,7 @@ header h2{font-family:var(--serif);font-weight:900;font-size:28px;margin:0;text-
   <hr>
   <p style="margin:0">It's unlimited. Tap <b>New</b> anytime for a fresh starting word, or <b>Hint</b> if you're stuck.</p>
   <button class="btn red" data-close style="margin-top:18px">Play</button>
+  <label class="nohelp"><input type="checkbox" data-nohelp="mindle"> Don't show instructions again</label>
 </div></div>
 
 <div class="overlay" id="askOv"><div class="modal center"><h2 id="askT" style="font-size:24px"></h2><p id="askP" class="muted"></p><button class="btn" id="askYes"></button><button class="btn alt" id="askNo">Keep playing</button></div></div>
@@ -273,6 +277,7 @@ function anyOverlay(){ return ["helpDodge","helpMindle","askOv","endOv"].some(is
 document.querySelectorAll(".x[data-close]").forEach(b=>b.innerHTML=XSVG);
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest(".overlay").classList.remove("show"));
 document.querySelectorAll("[data-help]").forEach(b=>b.onclick=()=>$(b.dataset.help).classList.add("show"));
+document.querySelectorAll("[data-nohelp]").forEach(c=>{ c.checked=!!store("dw-nohelp-"+c.dataset.nohelp); c.onchange=()=>store("dw-nohelp-"+c.dataset.nohelp, c.checked); });
 document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>show("home"));
 
 function ask(title, text, yes, cb){
@@ -315,8 +320,8 @@ function swap(v){
   document.querySelectorAll(".view").forEach(s=>{ s.classList.toggle("on", s.id===v); if(s.id!==v) s.classList.remove("vis"); });
   const el=$(v); void el.offsetWidth; requestAnimationFrame(()=>el.classList.add("vis"));
   if(v==="home") renderHome();
-  if(v==="dodge"){ D.render(false); if(!store("dw-help-dodge")){ $("helpDodge").classList.add("show"); store("dw-help-dodge",true); } }
-  if(v==="mindle"){ if(!M.s) M.newGame(); else M.render(); if(!store("dw-help-mindle")){ $("helpMindle").classList.add("show"); store("dw-help-mindle",true); } }
+  if(v==="dodge"){ D.render(false); if(!store("dw-nohelp-dodge")) $("helpDodge").classList.add("show"); }
+  if(v==="mindle"){ if(!M.s) M.newGame(); else M.render(); if(!store("dw-nohelp-mindle")) $("helpMindle").classList.add("show"); }
 }
 function dayNumber(){ const n=new Date(); const t=new Date(n.getFullYear(),n.getMonth(),n.getDate()); return Math.max(0, Math.round((t-START)/86400000)); }
 function renderHome(){
