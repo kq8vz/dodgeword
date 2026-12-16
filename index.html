@@ -206,6 +206,12 @@ header h2{font-family:var(--serif);font-weight:900;font-size:28px;margin:0;text-
 .crack input:focus{border-color:var(--filled)}
 .sharebox{white-space:pre-wrap;font-size:14px;text-align:center;color:var(--muted);margin-top:14px;line-height:1.6}
 .muted{color:var(--muted);font-size:14px}
+.overban{margin:14px auto 0;max-width:290px;width:100%;text-align:center;border:1.5px solid var(--mine);background:#fdf0ef;border-radius:12px;padding:14px 16px 4px;animation:rise .3s ease}
+.overban.won{border-color:#c9b458;background:#faf6e4}
+.overban b{display:block;font-size:18px;font-weight:800}
+.overban span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.overban .btn{height:42px;font-size:15px;margin:12px 0}
+.kb.done{opacity:.45}
 .trophy{font-size:44px;line-height:1;margin-bottom:8px}
 .homelinks{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:20px;color:var(--muted)}
 .homelinks .linkbtn{font-size:15px;color:var(--ink);padding:8px 4px}
@@ -529,17 +535,25 @@ const D = (()=>{
         row.id="dCur";
         for(let i=0;i<5;i++) row.innerHTML+='<div class="tile'+(input[i]?" filled":"")+'">'+(input[i]||"")+'</div>';
       } else {
+        if(S.over) continue;
         row.innerHTML='<div class="tile"></div>'.repeat(5);
       }
       bd.appendChild(row);
     }
+    if(S.over){
+      const msg={won:"You cracked it!",out:"Out of hearts",turns:"Out of guesses"}[S.reason]||"Round over";
+      const sub=S.won?"Come back tomorrow for a new puzzle.":"Today's puzzle is over. Come back tomorrow for a new one.";
+      const ban=document.createElement("div"); ban.className="overban"+(S.won?" won":"");
+      ban.innerHTML='<b>'+msg+'</b><span>'+sub+'</span><button class="btn" id="banBtn">'+(S.won?"See results":"See the answer")+'</button>';
+      bd.appendChild(ban); $("banBtn").onclick=showEnd;
+    }
   }
-  function renderKb(){ const u=safeLetters(), f=foundMines(); buildKb($("dKb"), key, c=>f.has(c)?"mine":u.has(c)?"used":""); }
+  function renderKb(){ const u=safeLetters(), f=foundMines(); buildKb($("dKb"), key, c=>f.has(c)?"mine":u.has(c)?"used":""); $("dKb").classList.toggle("done", S.over); }
   function render(anim){ renderStatus(); renderBoard(anim); renderKb(); }
   function shake(){ const c=$("dCur"); if(c){ c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); } }
 
   function key(k){
-    if(S.over) return;
+    if(S.over){ toast("Today's puzzle is over"); return; }
     if(k==="back"){ input=input.slice(0,-1); renderBoard(false); return; }
     if(k==="enter"){ submit(); return; }
     if(input.length>=5) return;
