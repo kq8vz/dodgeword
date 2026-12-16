@@ -350,8 +350,8 @@ function renderHome(){
   const n=new Date();
   $("homeDate").textContent = n.toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"});
   $("homeNo").textContent = "No. " + (dayNumber()+1);
-  const s = store("dodgeword2-day-" + dayNumber());
-  $("goDaily").textContent = (s && s.over) ? "See Today's Results" : (s && s.guesses && s.guesses.length ? "Continue Daily" : "Play Daily");
+  const st = D.status();
+  $("goDaily").textContent = st==="done" ? "See Today's Results" : st==="progress" ? "Continue Daily" : "Play Daily";
 }
 $("goDaily").onclick=()=>show("dodge");
 $("goMindle").onclick=()=>show("mindle");
@@ -601,7 +601,8 @@ const D = (()=>{
   }
   function refresh(){ if(!S || S.day!==dayNumber()){ load(); input=""; } }
   load();
-  return { render:(a)=>{ refresh(); render(a); }, key, isOver:()=>S.over };
+  return { render:(a)=>{ refresh(); render(a); }, key, isOver:()=>S.over,
+    status:()=>{ refresh(); return S.over ? "done" : S.guesses.length ? "progress" : "new"; } };
 })();
 
 // ---------- MINDLE (unlimited word ladder) ----------
