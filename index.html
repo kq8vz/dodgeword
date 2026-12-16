@@ -363,11 +363,11 @@ const ON = (()=>{
   // Paste links here. See setup steps.
   const CFG = {
     // Leaderboard form: pre-filled link with answers NAME, PUZZLE, GUESSES, HEARTS, WON
-    lbPrefill: "__LB_PREFILL__",
+    lbPrefill: "https://docs.google.com/forms/d/e/1FAIpQLScuW6AIADKB4A-Oe7fT6s5UnctLt_0oFuLPD-iIH3P9fYMy4w/viewform?usp=pp_url&entry.2083146080=NAME&entry.510266555=PUZZLE&entry.1799008871=GUESSES&entry.815202580=HEARTS&entry.1461124008=WON",
     // Leaderboard sheet: File > Share > Publish to web > CSV link
-    lbCsv: "__LB_CSV__",
+    lbCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTO3iLDX1ACvkn7y41EiYZcBnSRzaUErwuR9YzEjLvGhWegwS6zoaxRIARKBJpU8Uxs6LKhgMiqRcw_/pub?gid=984627515&single=true&output=csv",
     // Email form: pre-filled link with the answer EMAIL (keep this sheet private!)
-    emailPrefill: "__EMAIL_PREFILL__"
+    emailPrefill: "https://docs.google.com/forms/d/e/1FAIpQLSdgLorwERYgJ9JO7U_CIiMdJyNax4yWqpLUZUZCSWH3UklJRA/viewform?usp=pp_url&entry.530144869=EMAIL"
   };
   function parsePrefill(url){
     if(!url || url.startsWith("__")) return null;
